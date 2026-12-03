@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=17">
 <style>
   .picker-popover { position: absolute; z-index: 50; top: 100%; left: 0; right: 0; margin-top: .3rem; background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: var(--radius); box-shadow: 0 20px 40px rgba(0,0,0,.5); padding: .85rem; }
   .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
@@ -659,7 +659,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="js/firebase-config.js"></script>
-<script src="js/site-content.js?v=25"></script>
+<script src="js/site-content.js?v=26"></script>
 <script src="js/feedback.js"></script>
 <script>
 const SAUDI_OFFSET_MS = 3 * 3600000;
@@ -2478,7 +2478,7 @@ function renderRevenueChart(paidUsers) {
   const max = Math.max(...months.map(m => m.total), 1);
   el.innerHTML = months.map(m => `
     <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:.5rem;">
-      <div style="width:100%; background:var(--accent-orange); border-radius:4px 4px 0 0; height:${Math.max((m.total / max) * 140, 3)}px;" title="${m.total}"></div>
+      <div style="width:100%; background:linear-gradient(180deg,var(--accent),var(--accent-orange)); border-radius:6px 6px 0 0; height:${Math.max((m.total / max) * 140, 3)}px;" title="${m.total}"></div>
       <span style="color:var(--text-muted); font-size:.75rem;">${m.label}</span>
     </div>`).join('');
 }

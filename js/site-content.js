@@ -25,7 +25,7 @@ function getCoursePricing(course) {
 }
 
 const SITE_CONTENT_DEFAULTS = {
-  theme: { accent: '#b45309', accentOrange: '#fd7d01', bg: '#fbfaf8' },
+  theme: { accent: '#2563eb', accentOrange: '#fd7d01', bg: '#ffffff' },
   social: { facebook: '', instagram: '', whatsapp: '' },
   footer: { tagline: '', email: 'contact@ampplifyacademy.com', phone: '+880 1571 068040', address: 'Rakiza Company LTD, 128 City Road, London, EC1V 2NX, United Kingdom' },
   bankDetails: {
@@ -151,11 +151,6 @@ const SITE_CONTENT_DEFAULTS = {
 function applySiteTheme(theme) {
   if (!theme) return;
   const root = document.documentElement;
-  // Values saved before the 2026-12 redesign (blue accent, pure white page) are the old built-in
-  // defaults, not a choice anyone made, so they no longer override the stylesheet.
-  const LEGACY = ['#2563eb', '#ffffff', '#fff'];
-  theme = Object.assign({}, theme);
-  ['accent', 'bg'].forEach(k => { if (theme[k] && LEGACY.includes(String(theme[k]).toLowerCase())) delete theme[k]; });
   if (theme.accent) root.style.setProperty('--accent', theme.accent);
   if (theme.accentOrange) root.style.setProperty('--accent-orange', theme.accentOrange);
   if (theme.bg) {

@@ -1,24 +1,18 @@
 /* ===== Ampplify Academy — finishing layer =====
    Loaded after every page's own <style>, so the shared look lives here once:
-   quiet chrome (warm paper neutrals, hairlines, one orange accent), the module
+   quiet chrome (hairlines, the brand blue and orange), the module
    label signature, and the only motion the site keeps: a short fade and rise
    for content that scrolls in. Nothing loops, nothing glows. */
 
 /* ---------- chrome ---------- */
 svg.i { flex: none; vertical-align: -4px; }
-.cnav { background: rgba(251,250,248,.92); box-shadow: 0 1px 0 var(--border); }
-.cnav-links a { color: var(--text-soft); transition: color .15s var(--ease); }
-.cnav-links a:hover { color: var(--text); }
 .cnav-cta, .cnav-login { border-radius: var(--radius-sm) !important; }
 .menu-toggle { font-size: .9rem !important; font-weight: 500; }
 .menu-toggle svg.i { margin-right: 8px; }
-.nav-social a:hover { color: var(--text); }
 
 h1, h2, h3, h4 { letter-spacing: -.01em; }
 .csection h1, .csection h2 { font-weight: 600; letter-spacing: -.02em; }
-.eyebrow, .instructor-strip .eyebrow, .pricing-card .eyebrow { color: var(--text-muted) !important; font-weight: 500 !important; }
-.expertise-card h4, .about-card h4 { color: var(--text) !important; }
-details summary span { color: var(--text-muted); }
+.eyebrow, .instructor-strip .eyebrow, .pricing-card .eyebrow { font-weight: 500 !important; }
 
 /* cards: a hairline and a small surface step, no lifting */
 .service-card, .expertise-card, .plan-card, .about-card, .module-card, .testimonial-card, .feedback-form-wrap,
@@ -28,35 +22,27 @@ details summary span { color: var(--text-muted); }
 .service-card { border-width: 1px !important; transition: border-color .15s var(--ease) !important; }
 .service-card:hover { transform: none !important; border-color: var(--border-strong); }
 .service-card.selected { border-color: var(--accent) !important; }
-.service-card .thumb { background: var(--surface-alt) !important; color: var(--text-muted) !important; border-bottom: 1px solid var(--border); }
-.service-card .thumb .tag { background: var(--surface) !important; color: var(--text-soft) !important; border: 1px solid var(--border); box-shadow: none !important; }
-.batch-thumb:not(img) { background: var(--surface-alt); color: var(--text-muted); border-bottom: 1px solid var(--border); }
 .plan-card:hover { box-shadow: none !important; border-color: var(--border-strong); }
-.service-price, .plan-total-row span:last-child, .total-bar .info b { color: var(--text) !important; font-variant-numeric: tabular-nums; }
-.partner-hero .badge { background: none !important; border: 0 !important; padding: 0 !important; color: var(--text-muted) !important; font-weight: 500 !important; }
-.partner-point .icon { display: inline-flex; color: var(--text-muted); }
+.service-price, .plan-total-row span:last-child, .total-bar .info b { font-variant-numeric: tabular-nums; }
+.partner-point .icon { display: inline-flex; }
 
 /* ---------- landing hero ---------- */
 .chero h1 { font-weight: 600; letter-spacing: -.025em; }
-.chero h1 span { color: var(--text-muted) !important; }
-.chero-trust { font-weight: 400 !important; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.chero img { filter: none !important; }
+.chero-trust { font-weight: 400 !important; font-variant-numeric: tabular-nums; }
 .chero-chip.spn { box-shadow: var(--shadow-sm) !important; }
 .hero-price-now, .price-new { font-variant-numeric: tabular-nums; }
 
 /* ---------- signature: modules read like shipment labels ---------- */
 .module-num {
   width: auto !important; height: auto !important; padding: 4px 8px; gap: 4px;
-  background: transparent !important; color: var(--text-soft) !important;
-  border: 1px solid var(--border-strong); border-radius: 4px !important;
+  border-radius: 6px !important;
   font: 500 12px/16px var(--font-mono) !important; font-variant-numeric: tabular-nums; letter-spacing: .02em;
 }
-.module-num::before { content: 'Module'; color: var(--text-muted); }
+.module-num::before { content: 'Module'; opacity: .75; }
 
 /* ---------- pricing: a printed receipt, not a glowing card ---------- */
-.pricing-card { background: var(--surface) !important; border: 1px solid var(--border-strong) !important; box-shadow: var(--shadow-md) !important; }
 .pricing-card .price-features { border-top: 1px dashed var(--border-strong); padding-top: 20px; }
-.price-old { font-weight: 400 !important; color: var(--text-muted) !important; text-decoration-color: var(--text-muted) !important; }
+.price-old { font-weight: 400 !important; }
 .price-features .tick {
   flex: none; width: 16px; height: 16px; margin-top: 2px; background: var(--success);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 16px no-repeat;
@@ -82,4 +68,4 @@ details summary span { color: var(--text-muted); }
    about 1560px; below that the icons step out so the enrol button never clips. */
 @media (max-width: 1560px) { .cnav .nav-social { display: none; } }
 .chero-trust { display: block !important; line-height: 1.6; }
-.hero-price-old { color: var(--text-muted) !important; text-decoration-color: var(--text-muted) !important; font-weight: 400 !important; }
+.hero-price-old { font-weight: 400 !important; }

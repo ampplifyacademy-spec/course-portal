@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/style.css?v=16">
-<link rel="preload" href="css/animations.css?v=6" as="style">
+<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="preload" href="css/animations.css?v=7" as="style">
 <style>
   .progress-badge { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .9rem 1.25rem; text-align: right; }
   .progress-badge .label { color: var(--text-muted); font-size: .78rem; margin-bottom: .25rem; }
@@ -39,7 +39,7 @@
   .batch-card-top p { color: var(--text-muted); font-size: .87rem; }
   .batch-progress { display: flex; align-items: center; gap: .6rem; width: 100%; margin-top: auto; padding-top: .9rem; border-top: 1px solid var(--border); }
   .batch-progress .bar { flex: 1; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
-  .batch-progress .bar .fill { height: 100%; background: var(--accent-orange); }
+  .batch-progress .bar .fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-orange)); }
   .batch-progress span { color: var(--text-muted); font-size: .78rem; white-space: nowrap; font-weight: 600; }
   .batch-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
   .batch-panel-head { display: flex; align-items: center; gap: .9rem; padding: 1.1rem 1.6rem; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 1rem; }
@@ -77,7 +77,7 @@
   .resource-row { display: flex; justify-content: space-between; align-items: center; padding: .9rem 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: .6rem; }
   .resource-row a button { width: auto; margin: 0; padding: .4rem .9rem; font-size: .82rem; }
 </style>
-<link rel="stylesheet" href="css/animations.css?v=6">
+<link rel="stylesheet" href="css/animations.css?v=7">
 </head>
 <body class="admin-shell">
 <div class="admin-shell-grid">
@@ -166,7 +166,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="js/firebase-config.js"></script>
-<script src="js/site-content.js?v=25"></script>
+<script src="js/site-content.js?v=26"></script>
 <script>
 let batchThumbUrl = null;
 loadSiteContent().then(content => {
@@ -442,6 +442,7 @@ function renderBatchGrid() {
     return;
   }
 
+  const BATCH_GRADIENTS = ['linear-gradient(135deg,#2563eb,#5fd0ff)', 'linear-gradient(135deg,#fd7d01,#ffab5c)', 'linear-gradient(135deg,#16a34a,#5fe0a0)', 'linear-gradient(135deg,#7c3aed,#c084fc)'];
   const BATCH_ICON = '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>';
   const grid = currentBatchGroups.map((g, i) => {
     const total = g.classes.length;
@@ -449,7 +450,7 @@ function renderBatchGrid() {
     const pct = total ? Math.round((completedCount / total) * 100) : 0;
     const thumbHtml = batchThumbUrl
       ? `<img class="batch-thumb" src="${batchThumbUrl}" alt="">`
-      : `<div class="batch-thumb">${BATCH_ICON}</div>`;
+      : `<div class="batch-thumb" style="background:${BATCH_GRADIENTS[i % BATCH_GRADIENTS.length]};color:#fff">${BATCH_ICON}</div>`;
     return `
     <div class="batch-card" onclick="selectBatch('${g.key}')">
       ${thumbHtml}

@@ -26,16 +26,30 @@
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/style.css?v=16">
-<link rel="preload" href="css/animations.css?v=6" as="style">
+<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="preload" href="css/animations.css?v=7" as="style">
 <style>
   body.course-page { display: block; padding: 0; padding-bottom: 90px; position: relative; }
+  body.course-page::before, body.course-page::after {
+    content: ''; position: fixed; top: 10%; width: 340px; height: 620px; z-index: -1; pointer-events: none;
+    filter: blur(70px); opacity: .35;
+  }
+  body.course-page::before {
+    left: -120px;
+    background: linear-gradient(180deg, rgba(37,99,235,.55), rgba(253,125,1,.45));
+    border-radius: 45%;
+  }
+  body.course-page::after {
+    right: -120px;
+    background: linear-gradient(180deg, rgba(253,125,1,.45), rgba(37,99,235,.55));
+    border-radius: 45%;
+  }
   .cnav { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem clamp(1.1rem, 3vw, 4rem); flex-wrap: nowrap; gap: clamp(.6rem, 1.4vw, 1rem); position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.9); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--border); }
   .cnav-links { display: flex; align-items: center; gap: clamp(.8rem, 1.5vw, 2.25rem); font: 600 clamp(.8rem, .95vw, .95rem) var(--font-body); color: var(--text-soft); white-space: nowrap; }
   /* The header already carries Log in and Enroll Now as buttons; the text
      links are for the dropdown, where the buttons are hidden. */
   .cnav-links a[href="login.html"], .cnav-links a[href="signup.html"] { display: none; }
-  .cnav-links a { color: var(--accent); text-decoration: none; cursor: pointer; }
+  .cnav-links a { color: var(--accent-orange); text-decoration: none; cursor: pointer; }
   .cnav-links a:hover { color: var(--accent); }
   .cnav button, .cta-band button { width: auto; margin-top: 0; }
   .cnav-cta { border-radius: 999px !important; padding: .7rem 1.5rem !important; }
@@ -46,7 +60,7 @@
   .csection > p.lead { text-align: center; color: var(--text-soft); margin-bottom: 2.75rem; }
   .expertise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
   .expertise-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); }
-  .expertise-card h4 { font-size: 1.05rem; margin-bottom: .6rem; color: var(--accent); }
+  .expertise-card h4 { font-size: 1.05rem; margin-bottom: .6rem; color: var(--accent-orange); }
   .expertise-card p { color: var(--text-soft); font-size: .9rem; line-height: 1.65; }
   .service-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
   .service-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; min-height: 300px; cursor: pointer; box-shadow: var(--shadow-sm); transition: border-color .15s, transform .15s, box-shadow .15s; }
@@ -68,11 +82,11 @@
   .service-price-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: .05rem; }
   .service-price-wrap .service-price { order: 1; }
   .service-price-wrap .service-price-old { order: 2; }
-  .service-price { color: var(--accent); font: 600 1.25rem var(--font-display); }
+  .service-price { color: var(--accent-orange); font: 600 1.25rem var(--font-display); }
   .service-price-old { text-decoration: line-through; text-decoration-color: var(--danger); color: var(--text-faint); font-size: .85rem; font-weight: 600; }
 
   .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
-  .plan-card { background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 1.75rem; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: box-shadow .15s; }
+  .plan-card { background: var(--surface-alt); border: 1.5px solid rgba(253,125,1,.35); border-radius: var(--radius-lg); padding: 1.75rem; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: box-shadow .15s; }
   .plan-card:hover { box-shadow: var(--shadow-md); }
   .plan-card h4 { font-size: 1.2rem; margin-bottom: .4rem; }
   .plan-card .desc { color: var(--text-soft); font-size: .9rem; line-height: 1.6; margin-bottom: 1.1rem; }
@@ -83,32 +97,32 @@
   .plan-cost-row:last-of-type { border-bottom: none; }
   .plan-total-row { display: flex; justify-content: space-between; align-items: baseline; margin: 1rem 0 1.25rem; padding-top: 1rem; border-top: 1.5px solid var(--border-strong); }
   .plan-total-row span:first-child { font-weight: 600; }
-  .plan-total-row span:last-child { color: var(--accent); font: 600 1.4rem var(--font-display); }
+  .plan-total-row span:last-child { color: var(--accent-orange); font: 600 1.4rem var(--font-display); }
   .plan-note { color: var(--text-muted); font-size: .78rem; line-height: 1.4; margin: 0 0 1rem; font-style: normal; }
   .plan-card button { margin-top: auto; }
   .llc-wrap { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; gap: 1.5rem; max-width: 1100px; margin: 0 auto; align-items: start; }
   .llc-included, .llc-table-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); }
-  .llc-included h4 { font-size: 1.05rem; margin-bottom: .4rem; color: var(--accent); }
+  .llc-included h4 { font-size: 1.05rem; margin-bottom: .4rem; color: var(--accent-orange); }
   .llc-table-box { overflow-x: auto; }
   .llc-table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 520px; }
   .llc-table th, .llc-table td { padding: .65rem .6rem; text-align: left; border-bottom: 1px solid var(--border); }
   .llc-table th { font: 600 .78rem var(--font-body); color: var(--text-muted); }
   .llc-table td:first-child { font-weight: 600; }
-  .llc-table td:last-child { color: var(--accent); font-weight: 600; }
+  .llc-table td:last-child { color: var(--accent-orange); font-weight: 600; }
   .llc-table .na { color: var(--text-faint); font-weight: 500; }
   .company-sub { max-width: 1100px; margin: 2rem auto 1rem; font-size: 1.15rem; }
-  .llc-table tr.selected td { background: var(--warning-bg); }
+  .llc-table tr.selected td { background: rgba(37,99,235,.08); }
   .llc-pick { background: var(--surface); border: 1.5px solid var(--accent); color: var(--accent); border-radius: 999px; padding: .35rem .9rem; font-weight: 600; cursor: pointer; width: auto; margin: 0; }
   .llc-table tr.selected .llc-pick { background: var(--accent); color: #fff; }
   .llc-quote-btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: .8rem 1.75rem; border-radius: 999px; }
   @media (max-width: 760px) { .llc-wrap { grid-template-columns: 1fr; } }
-  .cta-band { background: var(--surface-alt); padding: 3.5rem 4rem; text-align: center; }
+  .cta-band { background: linear-gradient(135deg, rgba(37,99,235,.13), rgba(253,125,1,.13)); padding: 3.5rem 4rem; text-align: center; }
   .cta-band h3 { font-size: 1.9rem; margin-bottom: .75rem; }
   .cta-band button { width: auto; margin: 0 auto; padding: 1rem 2.25rem; }
   .total-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface-alt); border-top: 1px solid var(--border); padding: 1rem 2rem; display: none; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; z-index: 50; }
   .total-bar.show { display: flex; }
   .total-bar .info { font-size: .95rem; }
-  .total-bar .info b { color: var(--accent); font-size: 1.2rem; }
+  .total-bar .info b { color: var(--accent-orange); font-size: 1.2rem; }
   .total-bar button { width: auto; margin: 0; padding: .8rem 1.75rem; }
   .payment-panel { max-width: 640px; margin: 3rem auto 0; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.5rem 1.75rem; display: none; }
   .payment-panel.show { display: block; }
@@ -127,7 +141,7 @@
   .testimonial-row:hover .testimonial-track { animation-play-state: paused; }
   @keyframes testimonial-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .testimonial-card { flex: 0 0 auto; width: 320px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
-  .testimonial-card .stars { color: var(--accent); margin-bottom: .75rem; }
+  .testimonial-card .stars { color: var(--accent-orange); margin-bottom: .75rem; }
   .testimonial-card p { font-size: .92rem; line-height: 1.7; color: var(--text-soft); margin-bottom: 1.1rem; }
   .testimonial-card .tname { font: 600 .95rem var(--font-display); }
   .feedback-form-wrap { max-width: 480px; margin: 3rem auto 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
@@ -170,7 +184,7 @@
     .payment-panel { padding: 1.25rem 1.25rem; }
   }
 </style>
-<link rel="stylesheet" href="css/animations.css?v=6">
+<link rel="stylesheet" href="css/animations.css?v=7">
 </head>
 <body class="course-page">
 
@@ -406,7 +420,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 <script src="js/firebase-config.js" defer></script>
-<script src="js/site-content.js?v=25" defer></script>
+<script src="js/site-content.js?v=26" defer></script>
 <script src="js/feedback.js" defer></script>
 <script src="js/services-page.js?v=1" defer></script>
 <script src="js/animations.js?v=3" defer></script>
