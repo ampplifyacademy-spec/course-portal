@@ -26,24 +26,10 @@
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/style.css?v=15">
-<link rel="preload" href="css/animations.css?v=4" as="style">
+<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="preload" href="css/animations.css?v=5" as="style">
 <style>
   body.course-page { display: block; padding: 0; padding-bottom: 90px; position: relative; }
-  body.course-page::before, body.course-page::after {
-    content: ''; position: fixed; top: 10%; width: 340px; height: 620px; z-index: -1; pointer-events: none;
-    filter: blur(70px); opacity: .35;
-  }
-  body.course-page::before {
-    left: -120px;
-    background: linear-gradient(180deg, rgba(37,99,235,.55), rgba(253,125,1,.45));
-    border-radius: 45%;
-  }
-  body.course-page::after {
-    right: -120px;
-    background: linear-gradient(180deg, rgba(253,125,1,.45), rgba(37,99,235,.55));
-    border-radius: 45%;
-  }
   .cnav { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem clamp(1.1rem, 3vw, 4rem); flex-wrap: nowrap; gap: clamp(.6rem, 1.4vw, 1rem); position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.9); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--border); }
   .cnav-links { display: flex; align-items: center; gap: clamp(.8rem, 1.5vw, 2.25rem); font: 600 clamp(.8rem, .95vw, .95rem) var(--font-body); color: var(--text-soft); white-space: nowrap; }
   /* The header already carries Log in and Enroll Now as buttons; the text
@@ -69,7 +55,7 @@
   .service-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
   .service-card .thumb { position: relative; width: 100%; height: 92px; display: flex; align-items: center; justify-content: flex-start; gap: .9rem; padding: 0 1.4rem; flex-shrink: 0; }
   .service-card .thumb .ico { width: 54px; height: 54px; border-radius: 15px; background: #fff; color: var(--tc); display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(15,23,42,.10); }
-  .service-card .thumb .tag { position: static; background: var(--tc); color: #fff; font: 700 .7rem var(--font-display); letter-spacing: .02em; padding: .3rem .75rem; border-radius: 999px; }
+  .service-card .thumb .tag { position: static; background: var(--tc); color: #fff; font: 600 .7rem var(--font-display); letter-spacing: .02em; padding: .3rem .75rem; border-radius: 999px; }
   .service-card .body { padding: 1.25rem 1.4rem 1.4rem; display: flex; flex-direction: column; flex: 1; position: relative; }
   .service-card .check { position: absolute; top: 1.1rem; right: 1.3rem; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border-strong); background: var(--bg); display: flex; align-items: center; justify-content: center; font-size: .85rem; color: transparent; }
   .service-card.selected .check { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -82,23 +68,23 @@
   .service-price-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: .05rem; }
   .service-price-wrap .service-price { order: 1; }
   .service-price-wrap .service-price-old { order: 2; }
-  .service-price { color: var(--accent-orange); font: 800 1.25rem var(--font-display); }
-  .service-price-old { text-decoration: line-through; text-decoration-color: var(--danger); color: var(--text-faint); font-size: .85rem; font-weight: 700; }
+  .service-price { color: var(--accent-orange); font: 600 1.25rem var(--font-display); }
+  .service-price-old { text-decoration: line-through; text-decoration-color: var(--danger); color: var(--text-faint); font-size: .85rem; font-weight: 600; }
 
   .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
-  .plan-card { background: var(--surface-alt); border: 1.5px solid rgba(253,125,1,.35); border-radius: var(--radius-lg); padding: 1.75rem; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: box-shadow .15s; }
+  .plan-card { background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 1.75rem; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: box-shadow .15s; }
   .plan-card:hover { box-shadow: var(--shadow-md); }
   .plan-card h4 { font-size: 1.2rem; margin-bottom: .4rem; }
   .plan-card .desc { color: var(--text-soft); font-size: .9rem; line-height: 1.6; margin-bottom: 1.1rem; }
   .plan-cost-row { display: flex; justify-content: space-between; padding: .4rem 0; border-bottom: 1px solid var(--border); font-size: .88rem; color: var(--text-soft); }
   .plan-included-list { list-style: none; margin: .75rem 0 1.1rem; }
   .plan-included-list li { display: flex; align-items: flex-start; gap: .55rem; padding: .3rem 0; color: var(--text-soft); font-size: .88rem; line-height: 1.5; }
-  .plan-included-list .check-mark { color: var(--success); font-weight: 700; flex-shrink: 0; }
+  .plan-included-list .check-mark { color: var(--success); font-weight: 600; flex-shrink: 0; }
   .plan-cost-row:last-of-type { border-bottom: none; }
   .plan-total-row { display: flex; justify-content: space-between; align-items: baseline; margin: 1rem 0 1.25rem; padding-top: 1rem; border-top: 1.5px solid var(--border-strong); }
-  .plan-total-row span:first-child { font-weight: 700; }
-  .plan-total-row span:last-child { color: var(--accent-orange); font: 800 1.4rem var(--font-display); }
-  .plan-note { color: var(--text-muted); font-size: .78rem; line-height: 1.4; margin: 0 0 1rem; font-style: italic; }
+  .plan-total-row span:first-child { font-weight: 600; }
+  .plan-total-row span:last-child { color: var(--accent-orange); font: 600 1.4rem var(--font-display); }
+  .plan-note { color: var(--text-muted); font-size: .78rem; line-height: 1.4; margin: 0 0 1rem; font-style: normal; }
   .plan-card button { margin-top: auto; }
   .llc-wrap { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; gap: 1.5rem; max-width: 1100px; margin: 0 auto; align-items: start; }
   .llc-included, .llc-table-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); }
@@ -106,17 +92,17 @@
   .llc-table-box { overflow-x: auto; }
   .llc-table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 520px; }
   .llc-table th, .llc-table td { padding: .65rem .6rem; text-align: left; border-bottom: 1px solid var(--border); }
-  .llc-table th { font: 700 .78rem var(--font-body); color: var(--text-muted); }
-  .llc-table td:first-child { font-weight: 700; }
-  .llc-table td:last-child { color: var(--accent-orange); font-weight: 800; }
+  .llc-table th { font: 600 .78rem var(--font-body); color: var(--text-muted); }
+  .llc-table td:first-child { font-weight: 600; }
+  .llc-table td:last-child { color: var(--accent-orange); font-weight: 600; }
   .llc-table .na { color: var(--text-faint); font-weight: 500; }
   .company-sub { max-width: 1100px; margin: 2rem auto 1rem; font-size: 1.15rem; }
-  .llc-table tr.selected td { background: rgba(37,99,235,.08); }
-  .llc-pick { background: var(--surface); border: 1.5px solid var(--accent); color: var(--accent); border-radius: 999px; padding: .35rem .9rem; font-weight: 700; cursor: pointer; width: auto; margin: 0; }
+  .llc-table tr.selected td { background: var(--warning-bg); }
+  .llc-pick { background: var(--surface); border: 1.5px solid var(--accent); color: var(--accent); border-radius: 999px; padding: .35rem .9rem; font-weight: 600; cursor: pointer; width: auto; margin: 0; }
   .llc-table tr.selected .llc-pick { background: var(--accent); color: #fff; }
-  .llc-quote-btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: .8rem 1.75rem; border-radius: 999px; }
+  .llc-quote-btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: .8rem 1.75rem; border-radius: 999px; }
   @media (max-width: 760px) { .llc-wrap { grid-template-columns: 1fr; } }
-  .cta-band { background: linear-gradient(135deg, rgba(37,99,235,.13), rgba(253,125,1,.13)); padding: 3.5rem 4rem; text-align: center; }
+  .cta-band { background: var(--surface-alt); padding: 3.5rem 4rem; text-align: center; }
   .cta-band h3 { font-size: 1.9rem; margin-bottom: .75rem; }
   .cta-band button { width: auto; margin: 0 auto; padding: 1rem 2.25rem; }
   .total-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface-alt); border-top: 1px solid var(--border); padding: 1rem 2rem; display: none; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; z-index: 50; }
@@ -134,7 +120,7 @@
   .payment-panel .row { display: flex; justify-content: space-between; padding: .3rem 0; border-bottom: 1px solid var(--border); font-size: .88rem; }
   .payment-panel .row:last-child { border-bottom: none; }
   .payment-panel .row span:first-child { color: var(--text-muted); }
-  .payment-panel .row span:last-child { font-weight: 700; }
+  .payment-panel .row span:last-child { font-weight: 600; }
   .payment-panel .note { color: var(--text-muted); font-size: .8rem; margin-top: .9rem; line-height: 1.4; }
   .testimonial-row { max-width: 1200px; margin: 0 auto; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
   .testimonial-track { display: flex; gap: 1.4rem; width: max-content; animation: testimonial-marquee 40s linear infinite; }
@@ -143,7 +129,7 @@
   .testimonial-card { flex: 0 0 auto; width: 320px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
   .testimonial-card .stars { color: var(--accent-orange); margin-bottom: .75rem; }
   .testimonial-card p { font-size: .92rem; line-height: 1.7; color: var(--text-soft); margin-bottom: 1.1rem; }
-  .testimonial-card .tname { font: 700 .95rem var(--font-display); }
+  .testimonial-card .tname { font: 600 .95rem var(--font-display); }
   .feedback-form-wrap { max-width: 480px; margin: 3rem auto 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
   .feedback-form-wrap h3 { font-size: 1.2rem; margin-bottom: .3rem; }
   .feedback-form-wrap p.hint { color: var(--text-muted); font-size: .82rem; margin-bottom: 1.1rem; }
@@ -184,7 +170,7 @@
     .payment-panel { padding: 1.25rem 1.25rem; }
   }
 </style>
-<link rel="stylesheet" href="css/animations.css?v=4">
+<link rel="stylesheet" href="css/animations.css?v=5">
 </head>
 <body class="course-page">
 
@@ -209,25 +195,25 @@
   <div class="cnav-right">
     <div class="nav-social" id="navSocial"></div>
     <button class="cnav-login secondary" onclick="location.href='login.html'">Log in</button>
-    <button class="cnav-cta" onclick="location.href='signup.html'">Enroll Now</button>
-    <button class="menu-toggle" onclick="toggleMobileNav()" id="menuToggleBtn">☰ Menu</button>
+    <button class="cnav-cta" onclick="location.href='signup.html'">Enroll now</button>
+    <button class="menu-toggle" onclick="toggleMobileNav()" id="menuToggleBtn"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
   </div>
 </nav>
 
 <section class="csection" style="padding-top:3.5rem; padding-bottom:2rem;">
-  <h1>What We Do &amp; Our Expertise</h1>
+  <h1>What we do &amp; our expertise</h1>
   <p class="lead"><strong>Ampplify Academy</strong> is the trading name of <strong>Rakiza Company LTD</strong>, a company registered in England &amp; Wales (UK company no. 16210900, registered office: 128 City Road, London, EC1V 2NX). We provide hands-on, done-for-you Amazon Seller account management for sellers on the Amazon USA, Saudi Arabia (KSA), and UAE marketplaces.</p>
   <div class="expertise-grid">
     <div class="expertise-card">
-      <h4>Core Offerings</h4>
+      <h4>Core offerings</h4>
       <p>End-to-end Amazon Seller account management: new account setup and reactivation, product and supplier research, listing creation and keyword optimization, A+ Content and storefront design, brand registration, and Sponsored Products/Brands/Display advertising management.</p>
     </div>
     <div class="expertise-card">
-      <h4>Our Expertise</h4>
+      <h4>Our expertise</h4>
       <p>Our team has 4 years of hands-on, full-time experience managing real Amazon Seller Central accounts — not just teaching theory. We work directly inside client accounts across multiple marketplaces, handling everything from account health issues to day-to-day advertising optimization.</p>
     </div>
     <div class="expertise-card">
-      <h4>Benefits of Working With Us</h4>
+      <h4>Benefits of working with us</h4>
       <p>A boutique, specialist-led service rather than a call-center model — every account is handled directly by our team, not outsourced or handed off. You can choose a single one-off service or a full-service plan, with the total cost shown upfront before you commit.</p>
     </div>
   </div>
@@ -238,29 +224,29 @@
   <p><b>Listed in the Amazon Service Provider Network.</b> Find Ampplify Academy under Advertising Optimization: open the Service Provider Network in Seller Central and search &ldquo;Ampplify Academy&rdquo;. Amazon does not endorse the providers listed there.</p>
 </div>
 <section class="csection" style="padding-top:1rem; padding-bottom:1rem;" id="serviceDetails">
-  <h2>Our Services in Detail</h2>
+  <h2>Our services in detail</h2>
   <p class="lead">What each service includes, what you receive, and how we work inside your account.</p>
   <div class="expertise-grid">
     <div class="expertise-card">
-      <h4>Account Management</h4>
+      <h4>Account management</h4>
       <p><strong>What it is:</strong> day-to-day running of your Amazon Seller Central account across the USA, UK, India, Saudi Arabia (KSA) and UAE marketplaces.</p>
       <p><strong>What we do:</strong> new account set-up and verification support, account reactivation help, listing and catalogue upkeep, inventory and pricing checks, account-health monitoring and appeals.</p>
       <p><strong>What you receive:</strong> a regular written report on sales, ad spend, account health and the next steps we recommend.</p>
     </div>
     <div class="expertise-card">
-      <h4>Advertising Optimization (PPC)</h4>
+      <h4>Advertising optimization (PPC)</h4>
       <p><strong>What it is:</strong> planning, launching and tuning Sponsored Products, Sponsored Brands and Sponsored Display campaigns.</p>
       <p><strong>What we do:</strong> keyword and search-term research, auto and manual campaign set-up, bid and budget control, negative keywords, and ACoS tracking against your margin.</p>
       <p><strong>What you receive:</strong> clear reports on spend, sales and ACoS, and a list of changes made.</p>
     </div>
     <div class="expertise-card">
-      <h4>Conversion Rate Optimization (CRO) &amp; A/B Testing</h4>
+      <h4>Conversion rate optimization (CRO) &amp; A/B testing</h4>
       <p><strong>What it is:</strong> improving the share of shoppers who buy after they land on your listing or click your ad.</p>
       <p><strong>What we do:</strong> review your main image, title, bullets, price position and A+ Content against your search terms and conversion data, then run A/B tests (for example two main images or two titles) with Amazon's Manage Your Experiments tool, which needs Brand Registry, and keep the version that sells better.</p>
       <p><strong>What you receive:</strong> a written test plan, the results of each test, and the winning version applied to your listing. Ask us for the scope and price for your products.</p>
     </div>
     <div class="expertise-card">
-      <h4>Cataloguing &amp; Listings</h4>
+      <h4>Cataloguing &amp; listings</h4>
       <p><strong>What it is:</strong> building and improving product listings so shoppers find them and buy.</p>
       <p><strong>What we do:</strong> keyword research, title, bullet-point and description writing, listing image planning (about 7 to 8 images with the main image), A+ Content (basic 5 to 6 images, premium with Brand Story 15 to 18 images), and storefront design.</p>
       <p><strong>What you receive:</strong> finished listings and content, uploaded to your account or delivered for your approval.</p>
@@ -272,7 +258,7 @@
       <p><strong>What you receive:</strong> course access and, for coaching, a personal action plan.</p>
     </div>
     <div class="expertise-card">
-      <h4>Brand &amp; Company Set-up</h4>
+      <h4>Brand &amp; company set-up</h4>
       <p><strong>What it is:</strong> the paperwork side of selling under your own brand.</p>
       <p><strong>What we do:</strong> UK limited company formation, UK trademark filing support, Brand Registry applications for any marketplace using the same trademark, and help opening a business bank or payment account such as Wise, Payoneer or Stripe. We do not offer tax or VAT services.</p>
       <p><strong>What you receive:</strong> the filings and set-up completed in your name, with copies of the documents.</p>
@@ -286,79 +272,79 @@
 </section>
 
 <section class="csection" style="padding-top:3.5rem;" id="plansSection">
-  <h2>Full-Service Plans</h2>
+  <h2>Full-service plans</h2>
   <p class="lead">Want us to handle everything? Pick a plan below — base charge plus any one-time costs, total shown upfront.</p>
   <div class="plan-grid" id="planGrid"></div>
 </section>
 
 <section class="csection">
-  <h2>Our Services</h2>
+  <h2>Our services</h2>
   <p class="lead">Click one or more services to see your total, then pay below.</p>
   <div class="service-grid" id="serviceGrid">
-<div class="service-card"><div class="body"><h4>Amazon Account Setup</h4><p class="desc">We set up your Seller Central account correctly from day one (USA,SA,UAE,UK and Many More Country)</p></div></div>
-<div class="service-card"><div class="body"><h4>1-on-1 Coaching Call (30 Minutes)</h4><p class="desc">A private call to review your store and plan next steps.</p></div></div>
-<div class="service-card"><div class="body"><h4>1 Products Research With Supplier Research </h4><p class="desc">For Any Market</p></div></div>
-<div class="service-card"><div class="body"><h4>Tittle, Bullet, Description Writing</h4><p class="desc"></p></div></div>
-<div class="service-card"><div class="body"><h4>Keyword Research And Listing Optimize</h4><p class="desc"></p></div></div>
+<div class="service-card"><div class="body"><h4>Amazon account setup</h4><p class="desc">We set up your Seller Central account correctly from day one (USA,SA,UAE,UK and Many More Country)</p></div></div>
+<div class="service-card"><div class="body"><h4>1-on-1 coaching call (30 minutes)</h4><p class="desc">A private call to review your store and plan next steps.</p></div></div>
+<div class="service-card"><div class="body"><h4>1 Products research with supplier research </h4><p class="desc">For Any Market</p></div></div>
+<div class="service-card"><div class="body"><h4>Title, bullet and description writing</h4><p class="desc"></p></div></div>
+<div class="service-card"><div class="body"><h4>Keyword research and listing optimize</h4><p class="desc"></p></div></div>
 <div class="service-card"><div class="body"><h4>PPC (Sponsored Products)</h4><p class="desc">Auto And Manual Campaign </p></div></div>
 <div class="service-card"><div class="body"><h4>PPC (Sponsored Brands)</h4><p class="desc"></p></div></div>
 <div class="service-card"><div class="body"><h4>PPC (Sponsored Display)</h4><p class="desc"></p></div></div>
-<div class="service-card"><div class="body"><h4>Store Design</h4><p class="desc">We will also create images for your store.</p></div></div>
-<div class="service-card"><div class="body"><h4>Listing Image Design</h4><p class="desc">We Provide 7-8 Images With Main Image</p></div></div>
-<div class="service-card"><div class="body"><h4>A+ Content Basic Design</h4><p class="desc">We Provide 5-6 Images</p></div></div>
-<div class="service-card"><div class="body"><h4>A+ Content Premium With Brand Story Design</h4><p class="desc">We Provide 15-18 Images</p></div></div>
-<div class="service-card"><div class="body"><h4>Brand Registration</h4><p class="desc">For Any Market</p></div></div>
-<div class="service-card"><div class="body"><h4>Tread Mark Registration UK</h4><p class="desc"></p></div></div>
+<div class="service-card"><div class="body"><h4>Store design</h4><p class="desc">We will also create images for your store.</p></div></div>
+<div class="service-card"><div class="body"><h4>Listing image design</h4><p class="desc">We Provide 7-8 Images With Main Image</p></div></div>
+<div class="service-card"><div class="body"><h4>A+ Content basic design</h4><p class="desc">We Provide 5-6 Images</p></div></div>
+<div class="service-card"><div class="body"><h4>A+ Content premium with Brand Story design</h4><p class="desc">We Provide 15-18 Images</p></div></div>
+<div class="service-card"><div class="body"><h4>Brand registration</h4><p class="desc">For Any Market</p></div></div>
+<div class="service-card"><div class="body"><h4>Trademark registration UK</h4><p class="desc"></p></div></div>
 <div class="service-card"><div class="body"><h4>PPC (Sponsored Products)</h4><p class="desc"></p></div></div>
 <div class="service-card"><div class="body"><h4>PPC (Sponsored Brands)</h4><p class="desc"></p></div></div>
 <div class="service-card"><div class="body"><h4>PPC (Sponsored Display)</h4><p class="desc"></p></div></div>
-<div class="service-card"><div class="body"><h4>Saudi Seller Account Reactivate and Convert Your Company/Passport/NID</h4><p class="desc">We will only reactivate your account if it has been deactivated for 2023 or 2024 CR or Saudi National ID Card.</p></div></div>
-<div class="service-card"><div class="body"><h4>Business Bank Account Creation For Your Company</h4><p class="desc">Wise, PayPal, Payoneer, Stripe, World First Bank</p></div></div>
+<div class="service-card"><div class="body"><h4>Saudi seller account reactivate and convert your company/passport/NID</h4><p class="desc">We will only reactivate your account if it has been deactivated for 2023 or 2024 CR or Saudi National ID Card.</p></div></div>
+<div class="service-card"><div class="body"><h4>Business bank account creation for your company</h4><p class="desc">Wise, PayPal, Payoneer, Stripe, World First Bank</p></div></div>
 </div>
 
   <div class="payment-panel" id="paymentPanel">
-    <h3 style="margin-bottom:.25rem;">Pay for Selected Services</h3>
+    <h3 style="margin-bottom:.25rem;">Pay for selected services</h3>
     <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1.1rem;" id="selectedSummary"></p>
     <div id="bankBox"></div>
-    <button onclick="goToSignup()" style="margin-top:1.25rem;">I've Paid — Continue to Sign Up</button>
+    <button onclick="goToSignup()" style="margin-top:1.25rem;">I've paid — continue to sign up</button>
   </div>
 </section>
 
 <section class="csection" style="background:var(--surface-alt);">
-  <h2>Customer Feedback</h2>
+  <h2>Customer feedback</h2>
   <p class="lead">What clients say about our services.</p>
   <div class="testimonial-row"><div class="testimonial-track" id="serviceFeedbackRow"></div></div>
 
   <div class="feedback-form-wrap">
-    <h3>Share Your Feedback</h3>
+    <h3>Share your feedback</h3>
     <p class="hint">No account needed. Your feedback will appear above once we approve it.</p>
     <label>Your name</label>
     <input id="serviceFbName" placeholder="Your name">
     <label>Rating</label>
     <select id="serviceFbRating">
-      <option value="5">★★★★★ (5)</option>
-      <option value="4">★★★★ (4)</option>
-      <option value="3">★★★ (3)</option>
-      <option value="2">★★ (2)</option>
-      <option value="1">★ (1)</option>
+      <option value="5">5 stars</option>
+      <option value="4">4 stars</option>
+      <option value="3">3 stars</option>
+      <option value="2">2 stars</option>
+      <option value="1">1 star</option>
     </select>
     <label>Your feedback</label>
     <textarea id="serviceFbQuote" placeholder="Tell us about the service..."></textarea>
     <input type="file" id="serviceFbImage" accept="image/*" style="display:none;">
     <label class="upload-btn" for="serviceFbImage" id="serviceFbImageLabel" style="display:block; text-align:center; padding:.8rem; border-radius:var(--radius-sm); border:1px dashed var(--border-strong); background:var(--surface-alt); color:var(--text-soft); font-size:.9rem; cursor:pointer; margin:.4rem 0;">Add a photo (optional)</label>
-    <button id="serviceFbBtn" style="margin-top:1rem;">Submit Feedback</button>
+    <button id="serviceFbBtn" style="margin-top:1rem;">Submit feedback</button>
     <p class="msg" id="serviceFbMsg"></p>
   </div>
 </section>
 
 <div class="cta-band">
   <h3>Want to get started?</h3>
-  <button onclick="location.href='signup.html'">Enroll Now</button>
+  <button onclick="location.href='signup.html'">Enroll now</button>
 </div>
 
 <div class="total-bar" id="totalBar">
   <div class="info"><span id="totalCount">0</span> service(s) selected — Total: <b id="totalAmount">0</b></div>
-  <button onclick="showPaymentPanel()">Continue to Payment</button>
+  <button onclick="showPaymentPanel()">Continue to payment</button>
 </div>
 
 <footer class="site-footer" id="siteFooter">
@@ -366,11 +352,11 @@
     <div class="footer-col footer-brand">
       <span class="footer-logo"><img class="footer-mark" src="assets/logo-sm.webp" alt="Ampplify Academy" width="933" height="262" loading="lazy" decoding="async"></span>
       <p class="footer-tagline" id="footerTagline">Amazon Seller account management and training, run by working sellers. A trading name of Rakiza Company LTD, United Kingdom.</p>
-      <h4>Social Media</h4>
+      <h4>Social media</h4>
       <div class="nav-social" id="footerSocial"></div>
     </div>
     <div class="footer-col">
-      <h4>Company Info</h4>
+      <h4>Company info</h4>
       <a href="course.html">Home</a>
       <a href="about.html">About Us</a>
       <a href="success-stories.html">Success Stories</a>
@@ -391,7 +377,7 @@
       <a href="privacy.html">Privacy Policy</a>
     </div>
     <div class="footer-col">
-      <h4>Our Services</h4>
+      <h4>Our services</h4>
       <a href="services.html">Account Management</a>
       <a href="services.html">Listing &amp; A+ Content</a>
       <a href="services.html">PPC Advertising</a>
@@ -401,7 +387,7 @@
       <a href="tools.html">Seller Tools</a>
     </div>
     <div class="footer-col footer-contact">
-      <h4>Get in Touch</h4>
+      <h4>Get in touch</h4>
       <p class="contact-note">Questions about your Amazon account? Write or call us &mdash; we answer within one business day.</p>
       <div id="footerContactDetails">
         <p id="footerAddress"><span class="ficon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span><span>Rakiza Company LTD, 128 City Road, London, EC1V 2NX, United Kingdom</span></p>
@@ -420,9 +406,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 <script src="js/firebase-config.js" defer></script>
-<script src="js/site-content.js?v=24" defer></script>
+<script src="js/site-content.js?v=25" defer></script>
 <script src="js/feedback.js" defer></script>
 <script src="js/services-page.js?v=1" defer></script>
-<script src="js/animations.js?v=1" defer></script>
+<script src="js/animations.js?v=2" defer></script>
 </body>
 </html>

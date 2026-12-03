@@ -23,35 +23,35 @@
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=16">
 <style>
   .picker-popover { position: absolute; z-index: 50; top: 100%; left: 0; right: 0; margin-top: .3rem; background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: var(--radius); box-shadow: 0 20px 40px rgba(0,0,0,.5); padding: .85rem; }
   .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
   .cal-header button { width: auto; margin: 0; padding: .3rem .6rem; font-size: .85rem; }
-  .cal-header span { font: 700 .85rem var(--font-display); }
+  .cal-header span { font: 600 .85rem var(--font-display); }
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: .2rem; }
   .cal-grid .dow { text-align: center; font-size: .68rem; color: var(--text-muted); padding: .3rem 0; }
   .cal-grid .day { text-align: center; padding: .45rem 0; border-radius: 6px; cursor: pointer; font-size: .82rem; background: none; border: none; color: var(--text); }
   .cal-grid .day:hover { background: var(--info-bg); }
-  .cal-grid .day.selected { background: var(--accent); color: #fff; font-weight: 700; }
+  .cal-grid .day.selected { background: var(--accent); color: #fff; font-weight: 600; }
   .cal-grid .day.empty { visibility: hidden; cursor: default; }
   .clock-cols { display: flex; gap: .6rem; }
   .clock-col { flex: 1; max-height: 180px; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; }
   .clock-col .opt { text-align: center; padding: .4rem 0; cursor: pointer; font-size: .85rem; }
   .clock-col .opt:hover { background: var(--info-bg); }
-  .clock-col .opt.selected { background: var(--accent); color: #fff; font-weight: 700; }
+  .clock-col .opt.selected { background: var(--accent); color: #fff; font-weight: 600; }
   .module-manage-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin-bottom: .85rem; display: flex; align-items: center; gap: 1.25rem; }
-  .module-manage-card .mm-num { width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--info-bg); color: var(--accent); display: flex; align-items: center; justify-content: center; font: 800 .95rem var(--font-display); flex-shrink: 0; }
+  .module-manage-card .mm-num { width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--info-bg); color: var(--accent); display: flex; align-items: center; justify-content: center; font: 600 .95rem var(--font-display); flex-shrink: 0; }
   .module-manage-card .mm-body { flex: 1; }
-  .module-manage-card .mm-body .mm-title { font: 700 .95rem var(--font-display); }
+  .module-manage-card .mm-body .mm-title { font: 600 .95rem var(--font-display); }
   .module-manage-card .mm-body .mm-meta { color: var(--text-muted); font-size: .8rem; margin-top: .2rem; }
-  .module-manage-card .mm-pill { font-size: .75rem; font-weight: 700; padding: .25rem .65rem; border-radius: 999px; flex-shrink: 0; }
+  .module-manage-card .mm-pill { font-size: .75rem; font-weight: 600; padding: .25rem .65rem; border-radius: 999px; flex-shrink: 0; }
   .module-manage-card .mm-pill.published { color: var(--success); background: var(--success-bg); }
   .module-manage-card .mm-pill.draft { color: var(--text-muted); background: var(--border); }
   .module-manage-card button { width: auto; margin: 0; padding: .5rem 1rem; font-size: .82rem; flex-shrink: 0; }
   .module-edit-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: .85rem; }
   .module-edit-card .row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .6rem; }
-  .module-edit-card .row-top span { font-weight: 700; color: var(--text-soft); }
+  .module-edit-card .row-top span { font-weight: 600; color: var(--text-soft); }
   .module-edit-card button { width: auto; margin: 0; padding: .35rem .8rem; font-size: .78rem; }
   input[type="color"] { padding: .3rem; height: 44px; cursor: pointer; }
   .acc-panel { padding: 0; overflow: hidden; }
@@ -85,7 +85,7 @@
     <input type="range" class="cropper-zoom" id="cropperZoom" min="1" max="3" step="0.01" value="1">
     <div class="cropper-actions">
       <button class="secondary" type="button" onclick="cancelCrop()">Cancel</button>
-      <button type="button" onclick="confirmCrop()">Use This Photo</button>
+      <button type="button" onclick="confirmCrop()">Use this photo</button>
     </div>
   </div>
 </div>
@@ -93,18 +93,18 @@
 
   <div class="sidebar">
     <span class="brand"><span class="logo" aria-label="Ampplify Admin"><span class="logo-word"><span class="logo-a">A</span>MPPLIFY</span><span class="logo-sub">ADMIN</span></span></span>
-    <div class="nav-item active" data-tab="overview" onclick="switchTab('overview')"><span>📊</span><span>Overview</span></div>
-    <div class="nav-item" data-tab="students" onclick="switchTab('students')"><span>👥</span><span>Students</span></div>
-    <div class="nav-item" data-tab="batches" onclick="switchTab('batches')"><span>🗂️</span><span>Batches</span></div>
-    <div class="nav-item" data-tab="modules" onclick="switchTab('modules')"><span>🎓</span><span>Modules</span></div>
-    <div class="nav-item" data-tab="resources" onclick="switchTab('resources')"><span>📄</span><span>Resources</span></div>
-    <div class="nav-item" data-tab="resourceLinks" onclick="switchTab('resourceLinks')"><span>🔗</span><span>Resource Link</span></div>
-    <div class="nav-item" data-tab="payments" onclick="switchTab('payments')"><span>💳</span><span>Payments</span></div>
-    <div class="nav-item" data-tab="feedback" onclick="switchTab('feedback')"><span>💬</span><span>Feedback</span></div>
-    <div class="nav-item" data-tab="partnership" onclick="switchTab('partnership')"><span>🤝</span><span>Partnership</span></div>
-    <div class="nav-item" data-tab="site" onclick="switchTab('site')"><span>🎨</span><span>Site Content</span></div>
-    <div class="nav-item" onclick="window.open('agreement.html', '_blank')"><span>📝</span><span>Agreement</span></div>
-    <div class="nav-item" onclick="window.open('invoice.html', '_blank')"><span>🧾</span><span>Invoice</span></div>
+    <div class="nav-item active" data-tab="overview" onclick="switchTab('overview')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span><span>Overview</span></div>
+    <div class="nav-item" data-tab="students" onclick="switchTab('students')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Students</span></div>
+    <div class="nav-item" data-tab="batches" onclick="switchTab('batches')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><span>Batches</span></div>
+    <div class="nav-item" data-tab="modules" onclick="switchTab('modules')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><span>Modules</span></div>
+    <div class="nav-item" data-tab="resources" onclick="switchTab('resources')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></span><span>Resources</span></div>
+    <div class="nav-item" data-tab="resourceLinks" onclick="switchTab('resourceLinks')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span>Resource Link</span></div>
+    <div class="nav-item" data-tab="payments" onclick="switchTab('payments')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg></span><span>Payments</span></div>
+    <div class="nav-item" data-tab="feedback" onclick="switchTab('feedback')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>Feedback</span></div>
+    <div class="nav-item" data-tab="partnership" onclick="switchTab('partnership')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg></span><span>Partnership</span></div>
+    <div class="nav-item" data-tab="site" onclick="switchTab('site')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><span>Site Content</span></div>
+    <div class="nav-item" onclick="window.open('agreement.html', '_blank')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg></span><span>Agreement</span></div>
+    <div class="nav-item" onclick="window.open('invoice.html', '_blank')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></svg></span><span>Invoice</span></div>
     <div class="sidebar-footer">
       <div class="avatar" id="adminAvatar">A</div>
       <div>
@@ -112,13 +112,13 @@
         <div class="role">Ampplify Academy</div>
       </div>
     </div>
-    <button class="secondary" style="margin-top:1rem;" onclick="doLogout()">Log Out</button>
+    <button class="secondary" style="margin-top:1rem;" onclick="doLogout()">Log out</button>
   </div>
 
   <div class="admin-main">
     <div class="admin-header">
       <div>
-        <h1 id="pageTitle">Dashboard Overview</h1>
+        <h1 id="pageTitle">Dashboard overview</h1>
         <p id="pageSubtitle">Here's what's happening with Ampplify Academy today.</p>
       </div>
       <input id="adminSearch" placeholder="Search..." style="width:240px; margin:0;" oninput="filterStudents(this.value)">
@@ -134,11 +134,11 @@
       </div>
       <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:1.25rem; margin-top:1.25rem;">
         <div class="panel">
-          <h2 style="margin-bottom:1.25rem;">Revenue — Last 6 Months</h2>
+          <h2 style="margin-bottom:1.25rem;">Revenue — last 6 months</h2>
           <div id="revenueChart" style="display:flex; align-items:flex-end; gap:1rem; height:180px;"></div>
         </div>
         <div class="panel">
-          <h2 style="margin-bottom:1.25rem;">Recent Signups</h2>
+          <h2 style="margin-bottom:1.25rem;">Recent signups</h2>
           <div id="recentSignups" style="display:flex; flex-direction:column; gap:1rem;"></div>
         </div>
       </div>
@@ -175,13 +175,13 @@
     <!-- BATCHES -->
     <div class="tab-section" id="tab-batches">
       <div class="panel" style="margin-bottom:1.5rem;">
-        <h2 style="margin-bottom:1rem;">Add Batch</h2>
+        <h2 style="margin-bottom:1rem;">Add batch</h2>
         <input id="batchName" placeholder="Batch name (e.g. Batch 01)">
-        <button onclick="addBatch()">Add Batch</button>
+        <button onclick="addBatch()">Add batch</button>
         <p class="msg" id="batchMsg"></p>
       </div>
       <div class="panel">
-        <h2 style="margin-bottom:1rem;">Current Batches</h2>
+        <h2 style="margin-bottom:1rem;">Current batches</h2>
         <ul class="course-list" id="batchList"></ul>
       </div>
     </div>
@@ -204,7 +204,7 @@
     <!-- FEEDBACK MODERATION -->
     <div class="tab-section" id="tab-feedback">
       <div class="panel" style="margin-bottom:1.5rem;">
-        <h2 style="margin-bottom:.25rem;">Sample Reviews</h2>
+        <h2 style="margin-bottom:.25rem;">Sample reviews</h2>
         <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1rem;">The built-in sample testimonials (Tanvir Ahmed, Priya Sharma, Ahmed Raza) and the sample success story. Off hides them on every page; On shows them exactly as before.</p>
         <label style="display:flex; align-items:center; gap:.6rem; cursor:pointer; font-weight:600;">
           <input type="checkbox" id="showSampleReviews" onchange="saveShowSampleReviews(this.checked)" style="width:auto; margin:0;">
@@ -213,7 +213,7 @@
         <p class="msg" id="showSampleReviewsMsg" style="margin:.5rem 0 0;"></p>
       </div>
       <div class="panel">
-        <h2 style="margin-bottom:.25rem;">Pending Feedback</h2>
+        <h2 style="margin-bottom:.25rem;">Pending feedback</h2>
         <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1.1rem;">Public submissions (course students & service customers, no login required). Approve to show on the public pages.</p>
         <table>
           <thead><tr><th>Type</th><th>Name</th><th>Rating</th><th>Feedback</th><th>Photo</th><th>Action</th></tr></thead>
@@ -221,7 +221,7 @@
         </table>
       </div>
       <div class="panel" style="margin-top:1.5rem;">
-        <h2 style="margin-bottom:1rem;">Approved Feedback</h2>
+        <h2 style="margin-bottom:1rem;">Approved feedback</h2>
         <table>
           <thead><tr><th>Type</th><th>Name</th><th>Rating</th><th>Feedback</th><th>Photo</th><th>Action</th></tr></thead>
           <tbody id="feedbackApprovedRows"></tbody>
@@ -232,7 +232,7 @@
     <!-- PARTNERSHIP LEADS -->
     <div class="tab-section" id="tab-partnership">
       <div class="panel">
-        <h2 style="margin-bottom:.25rem;">Partnership Applications</h2>
+        <h2 style="margin-bottom:.25rem;">Partnership applications</h2>
         <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1.1rem;">Leads from the Partnership page — people who want to work with us on a profit-share basis instead of paying upfront.</p>
         <table>
           <thead><tr><th>Name</th><th>Email</th><th>WhatsApp</th><th>Plan</th><th>Budget</th><th>Marketplace</th><th>Category</th><th>Applied</th><th>Contacted</th><th>Partner since</th><th>Status</th><th>Action</th></tr></thead>
@@ -244,10 +244,10 @@
     <!-- SITE CONTENT -->
     <div class="tab-section" id="tab-site">
       <details class="panel acc-panel" style="margin-bottom:1rem;">
-        <summary><h2>Theme Colors</h2><span class="acc-chevron">▾</span></summary>
+        <summary><h2>Theme colors</h2><span class="acc-chevron">▾</span></summary>
         <div class="acc-body">
           <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem;">
-            <div><label>Accent (cyan)</label><input type="color" id="themeAccent"></div>
+            <div><label>Accent (links, selection)</label><input type="color" id="themeAccent"></div>
             <div><label>Accent (orange)</label><input type="color" id="themeAccentOrange"></div>
             <div><label>Background</label><input type="color" id="themeBg"></div>
           </div>
@@ -255,7 +255,7 @@
       </details>
 
       <details class="panel acc-panel" style="margin-bottom:1rem;">
-        <summary><h2>Social Media Links</h2><span class="acc-chevron">▾</span></summary>
+        <summary><h2>Social media links</h2><span class="acc-chevron">▾</span></summary>
         <div class="acc-body">
           <label>Facebook page URL</label>
           <input id="socialFacebook" placeholder="https://facebook.com/yourpage">
@@ -263,7 +263,7 @@
           <input id="socialInstagram" placeholder="https://instagram.com/yourpage">
           <label>WhatsApp link</label>
           <input id="socialWhatsapp" placeholder="https://wa.me/9665xxxxxxxx">
-          <button onclick="saveSocialLinks()" style="margin-top:.75rem;">Save Social Links</button>
+          <button onclick="saveSocialLinks()" style="margin-top:.75rem;">Save social links</button>
           <p class="msg" id="socialMsg"></p>
         </div>
       </details>
@@ -271,7 +271,7 @@
       <details class="panel acc-panel" style="margin-bottom:1rem;">
         <summary>
           <div>
-            <h2>Site Footer</h2>
+            <h2>Site footer</h2>
             <p style="color:var(--text-muted); font-size:.82rem; margin-top:.3rem;">Shown at the bottom of every public page. Leave any field empty to hide that line — quick links, social icons, and the copyright line are automatic.</p>
           </div>
           <span class="acc-chevron">▾</span>
@@ -285,29 +285,29 @@
           <input id="footerPhone" placeholder="e.g. +966 5xxxxxxxx">
           <label>Address</label>
           <input id="footerAddress" placeholder="e.g. Riyadh, Saudi Arabia">
-          <button onclick="saveFooter()" style="margin-top:.75rem;">Save Footer</button>
+          <button onclick="saveFooter()" style="margin-top:.75rem;">Save footer</button>
           <p class="msg" id="footerMsg"></p>
         </div>
       </details>
 
       <details class="panel acc-panel" style="margin-bottom:1rem;">
-        <summary><h2>Bank Details (shown on Sign Up page)</h2><span class="acc-chevron">▾</span></summary>
+        <summary><h2>Bank details (shown on sign up page)</h2><span class="acc-chevron">▾</span></summary>
         <div class="acc-body">
           <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
-            <button onclick="addBankAccountRow()" style="width:auto; margin:0;">+ Add Bank Account</button>
+            <button onclick="addBankAccountRow()" style="width:auto; margin:0;">+ Add bank account</button>
           </div>
           <div id="bankAccountEditor"></div>
           <label>Instructions</label>
           <input id="bankInstructions" placeholder="Note shown below bank details">
           <label>Google Apps Script upload URL (see setup guide)</label>
           <input id="bankDriveLink" placeholder="https://script.google.com/macros/s/.../exec">
-          <button onclick="saveBankDetails()">Save Bank Details</button>
+          <button onclick="saveBankDetails()">Save bank details</button>
           <p class="msg" id="bankMsg"></p>
         </div>
       </details>
 
       <details class="panel acc-panel" style="margin-bottom:1rem;">
-        <summary><h2>Landing Page Text</h2><span class="acc-chevron">▾</span></summary>
+        <summary><h2>Landing page text</h2><span class="acc-chevron">▾</span></summary>
         <div class="acc-body">
           <label>Hero title (prefix)</label>
           <input id="landingTitlePrefix">
@@ -319,7 +319,7 @@
       </details>
 
       <details class="panel acc-panel" style="margin-bottom:1rem;">
-        <summary><h2>Course Page — Hero &amp; Pricing</h2><span class="acc-chevron">▾</span></summary>
+        <summary><h2>Course page — hero &amp; pricing</h2><span class="acc-chevron">▾</span></summary>
         <div class="acc-body">
           <label>Hero title (prefix)</label>
           <input id="courseTitlePrefix">
@@ -337,14 +337,14 @@
             <div>
               <label style="font-size:.75rem; color:var(--text-muted); margin:0 0 .3rem;">Date (DD-MM-YYYY)</label>
               <button type="button" id="offerDateTrigger" onclick="toggleOfferCalendar()" style="text-align:left; display:flex; justify-content:space-between; align-items:center; margin:0; cursor:pointer;">
-                <span id="offerDateDisplay">Not set</span><span>📅</span>
+                <span id="offerDateDisplay">Not set</span><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
               </button>
               <div id="offerCalendarPopover" class="picker-popover" style="display:none;"></div>
             </div>
             <div>
               <label style="font-size:.75rem; color:var(--text-muted); margin:0 0 .3rem;">Time (Saudi)</label>
               <button type="button" id="offerTimeTrigger" onclick="toggleOfferClock()" style="text-align:left; display:flex; justify-content:space-between; align-items:center; margin:0; cursor:pointer;">
-                <span id="offerTimeDisplay">Not set</span><span>🕐</span>
+                <span id="offerTimeDisplay">Not set</span><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
               </button>
               <div id="offerClockPopover" class="picker-popover" style="display:none;"></div>
             </div>
@@ -368,7 +368,7 @@
       </details>
 
       <details class="panel acc-panel" style="margin-bottom:1rem;">
-        <summary><h2>Site Branding</h2><span class="acc-chevron">▾</span></summary>
+        <summary><h2>Site branding</h2><span class="acc-chevron">▾</span></summary>
         <div class="acc-body">
           <label>Site Logo (shown in nav bar next to the site name)</label>
           <div id="siteLogoPreview" style="margin:.4rem 0;"></div>
@@ -378,23 +378,23 @@
         </div>
       </details>
 
-      <button onclick="saveSiteContent()">Save All Site Content</button>
+      <button onclick="saveSiteContent()">Save all site content</button>
       <p class="msg" id="siteMsg"></p>
 
       <details class="panel acc-panel" style="margin-top:1.5rem;">
         <summary>
           <div>
-            <h2>Curriculum List (public landing page)</h2>
+            <h2>Curriculum list (public landing page)</h2>
             <p style="color:var(--text-muted); font-size:.82rem; margin-top:.3rem;">Marketing-only "What You'll Learn" list on course.html. Independent from Modules — not connected to admin course access or student dashboard.</p>
           </div>
           <span class="acc-chevron">▾</span>
         </summary>
         <div class="acc-body">
           <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
-            <button onclick="addCurriculumRow()" style="width:auto; margin:0;">+ Add Topic</button>
+            <button onclick="addCurriculumRow()" style="width:auto; margin:0;">+ Add topic</button>
           </div>
           <div id="curriculumEditor"></div>
-          <button onclick="saveCurriculumTopics()" style="margin-top:.5rem;">Save Curriculum List</button>
+          <button onclick="saveCurriculumTopics()" style="margin-top:.5rem;">Save curriculum list</button>
           <p class="msg" id="curriculumMsg"></p>
         </div>
       </details>
@@ -403,10 +403,10 @@
         <summary><h2>Testimonials (public landing page)</h2><span class="acc-chevron">▾</span></summary>
         <div class="acc-body">
           <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
-            <button onclick="addTestimonialRow()" style="width:auto; margin:0;">+ Add Testimonial</button>
+            <button onclick="addTestimonialRow()" style="width:auto; margin:0;">+ Add testimonial</button>
           </div>
           <div id="testimonialEditor"></div>
-          <button onclick="saveTestimonials()" style="margin-top:.5rem;">Save Testimonials</button>
+          <button onclick="saveTestimonials()" style="margin-top:.5rem;">Save testimonials</button>
           <p class="msg" id="testimonialMsg"></p>
         </div>
       </details>
@@ -414,17 +414,17 @@
       <details class="panel acc-panel" style="margin-top:1rem;">
         <summary>
           <div>
-            <h2>Video Reviews (public landing page)</h2>
+            <h2>Video reviews (public landing page)</h2>
             <p style="color:var(--text-muted); font-size:.82rem; margin-top:.3rem;">Facebook video reviews from students/clients — paste the public video link (not a Reel/Story link).</p>
           </div>
           <span class="acc-chevron">▾</span>
         </summary>
         <div class="acc-body">
           <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
-            <button onclick="addVideoReviewRow()" style="width:auto; margin:0;">+ Add Video Review</button>
+            <button onclick="addVideoReviewRow()" style="width:auto; margin:0;">+ Add video review</button>
           </div>
           <div id="videoReviewEditor"></div>
-          <button onclick="saveVideoReviews()" style="margin-top:.5rem;">Save Video Reviews</button>
+          <button onclick="saveVideoReviews()" style="margin-top:.5rem;">Save video reviews</button>
           <p class="msg" id="videoReviewMsg"></p>
         </div>
       </details>
@@ -433,7 +433,7 @@
         <summary><h2>FAQ (public landing page)</h2><span class="acc-chevron">▾</span></summary>
         <div class="acc-body">
           <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
-            <button onclick="addFaqRow()" style="width:auto; margin:0;">+ Add Question</button>
+            <button onclick="addFaqRow()" style="width:auto; margin:0;">+ Add question</button>
           </div>
           <div id="faqEditor"></div>
           <button onclick="saveFaqs()" style="margin-top:.5rem;">Save FAQ</button>
@@ -451,10 +451,10 @@
         </summary>
         <div class="acc-body">
           <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
-            <button onclick="addServiceRow()" style="width:auto; margin:0;">+ Add Service</button>
+            <button onclick="addServiceRow()" style="width:auto; margin:0;">+ Add service</button>
           </div>
           <div id="serviceEditor"></div>
-          <button onclick="saveServices()" style="margin-top:.5rem;">Save Services</button>
+          <button onclick="saveServices()" style="margin-top:.5rem;">Save services</button>
           <p class="msg" id="serviceMsg"></p>
         </div>
       </details>
@@ -462,17 +462,17 @@
       <details class="panel acc-panel" style="margin-top:1rem;">
         <summary>
           <div>
-            <h2>Full-Service Plans (services.html)</h2>
+            <h2>Full-Service plans (services.html)</h2>
             <p style="color:var(--text-muted); font-size:.82rem; margin-top:.3rem;">Bundled full-service packages (e.g. Private Label, Micro Private Label) — a base charge plus any number of one-time costs. The total is calculated and shown automatically.</p>
           </div>
           <span class="acc-chevron">▾</span>
         </summary>
         <div class="acc-body">
           <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
-            <button onclick="addPlanRow()" style="width:auto; margin:0;">+ Add Plan</button>
+            <button onclick="addPlanRow()" style="width:auto; margin:0;">+ Add plan</button>
           </div>
           <div id="planEditor"></div>
-          <button onclick="savePlans()" style="margin-top:.5rem;">Save Plans</button>
+          <button onclick="savePlans()" style="margin-top:.5rem;">Save plans</button>
           <p class="msg" id="planMsg"></p>
         </div>
       </details>
@@ -480,14 +480,14 @@
       <details class="panel acc-panel" style="margin-top:1rem;">
         <summary>
           <div>
-            <h2>US LLC Formation (services.html)</h2>
+            <h2>US LLC formation (services.html)</h2>
             <p style="color:var(--text-muted); font-size:.82rem; margin-top:.3rem;">Our service charge, what is included, and a separate fee row for each state. Empty boxes show "On request" on the site. A state's own service fee overrides the general charge.</p>
           </div>
           <span class="acc-chevron">▾</span>
         </summary>
         <div class="acc-body">
           <div id="llcEditor"></div>
-          <button onclick="saveLlc()" style="margin-top:.5rem;">Save LLC Section</button>
+          <button onclick="saveLlc()" style="margin-top:.5rem;">Save LLC section</button>
           <p class="msg" id="llcMsg"></p>
         </div>
       </details>
@@ -495,7 +495,7 @@
       <details class="panel acc-panel" style="margin-top:1rem;">
         <summary>
           <div>
-            <h2>Monthly Plans &amp; Add-ons (monthly.html)</h2>
+            <h2>Monthly plans &amp; add-ons (monthly.html)</h2>
             <p style="color:var(--text-muted); font-size:.82rem; margin-top:.3rem;">Plans billed per month. Leave "Fixed price" empty to calculate it from the bundled services; keep these prices equal to the ones on the Amazon Solution Provider Portal listing.</p>
           </div>
           <span class="acc-chevron">▾</span>
@@ -503,15 +503,15 @@
         <div class="acc-body">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:.75rem;">
             <strong>Monthly plans</strong>
-            <button onclick="addMonthlyPlan()" style="width:auto; margin:0;">+ Add Plan</button>
+            <button onclick="addMonthlyPlan()" style="width:auto; margin:0;">+ Add plan</button>
           </div>
           <div id="monthlyPlanEditor"></div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin:1.2rem 0 .75rem;">
             <strong>Add-ons</strong>
-            <button onclick="addMonthlyAddon()" style="width:auto; margin:0;">+ Add Add-on</button>
+            <button onclick="addMonthlyAddon()" style="width:auto; margin:0;">+ Add add-on</button>
           </div>
           <div id="monthlyAddonEditor"></div>
-          <button onclick="saveMonthly()" style="margin-top:.5rem;">Save Monthly Plans</button>
+          <button onclick="saveMonthly()" style="margin-top:.5rem;">Save monthly plans</button>
           <p class="msg" id="monthlyMsg"></p>
         </div>
       </details>
@@ -519,17 +519,17 @@
       <details class="panel acc-panel" style="margin-top:1rem;">
         <summary>
           <div>
-            <h2>Partnership One-Time Costs (partnership.html)</h2>
+            <h2>Partnership one-time costs (partnership.html)</h2>
             <p style="color:var(--text-muted); font-size:.82rem; margin-top:.3rem;">Itemized one-time costs shown on the Partnership page (e.g. Trademark Registration — 350 SAR) so applicants see exact pricing instead of a generic description.</p>
           </div>
           <span class="acc-chevron">▾</span>
         </summary>
         <div class="acc-body">
           <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
-            <button onclick="addPartnershipCostRow()" style="width:auto; margin:0;">+ Add Cost</button>
+            <button onclick="addPartnershipCostRow()" style="width:auto; margin:0;">+ Add cost</button>
           </div>
           <div id="partnershipCostEditor"></div>
-          <button onclick="savePartnershipCosts()" style="margin-top:.5rem;">Save Partnership Costs</button>
+          <button onclick="savePartnershipCosts()" style="margin-top:.5rem;">Save partnership costs</button>
           <p class="msg" id="partnershipCostMsg"></p>
         </div>
       </details>
@@ -537,17 +537,17 @@
       <details class="panel acc-panel" style="margin-top:1rem;">
         <summary>
           <div>
-            <h2>Success Stories (success-stories.html)</h2>
+            <h2>Success stories (success-stories.html)</h2>
             <p style="color:var(--text-muted); font-size:.82rem; margin-top:.3rem;">Case studies of past students/clients, with photo. Image field takes any public image URL (e.g. a public Google Drive/Imgur link).</p>
           </div>
           <span class="acc-chevron">▾</span>
         </summary>
         <div class="acc-body">
           <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
-            <button onclick="addSuccessStoryRow()" style="width:auto; margin:0;">+ Add Success Story</button>
+            <button onclick="addSuccessStoryRow()" style="width:auto; margin:0;">+ Add success story</button>
           </div>
           <div id="successStoryEditor"></div>
-          <button onclick="saveSuccessStories()" style="margin-top:.5rem;">Save Success Stories</button>
+          <button onclick="saveSuccessStories()" style="margin-top:.5rem;">Save success stories</button>
           <p class="msg" id="successStoryMsg"></p>
         </div>
       </details>
@@ -562,10 +562,10 @@
         </summary>
         <div class="acc-body">
           <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
-            <button onclick="addToolRow()" style="width:auto; margin:0;">+ Add Tool</button>
+            <button onclick="addToolRow()" style="width:auto; margin:0;">+ Add tool</button>
           </div>
           <div id="toolEditor"></div>
-          <button onclick="saveTools()" style="margin-top:.5rem;">Save Tools</button>
+          <button onclick="saveTools()" style="margin-top:.5rem;">Save tools</button>
           <p class="msg" id="toolMsg"></p>
         </div>
       </details>
@@ -585,26 +585,26 @@
           <div style="margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid var(--border);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
               <h3 style="font-size:1rem;">Folders</h3>
-              <button onclick="addPortfolioFolder()" style="width:auto; margin:0;">+ Add Folder</button>
+              <button onclick="addPortfolioFolder()" style="width:auto; margin:0;">+ Add folder</button>
             </div>
             <div id="portfolioFolderEditor"></div>
-            <button onclick="savePortfolioFolders()" style="margin-top:.5rem;">Save Folders</button>
+            <button onclick="savePortfolioFolders()" style="margin-top:.5rem;">Save folders</button>
             <p class="msg" id="portfolioFolderMsg"></p>
           </div>
 
           <div style="margin-top:1.75rem; padding-top:1.25rem; border-top:1px solid var(--border);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
               <div>
-                <h3 style="font-size:1rem;">Ungrouped Items</h3>
+                <h3 style="font-size:1rem;">Ungrouped items</h3>
                 <p style="color:var(--text-muted); font-size:.8rem; margin-top:.2rem;">Shown above the folders, not inside any folder.</p>
               </div>
-              <button onclick="addPortfolioRow()" style="width:auto; margin:0;">+ Add Item</button>
+              <button onclick="addPortfolioRow()" style="width:auto; margin:0;">+ Add item</button>
             </div>
             <div id="portfolioEditor"></div>
             <input type="file" id="portfolioMultiUpload" accept="image/*" multiple style="display:none;" onchange="uploadMultipleToPortfolio(this.files)">
             <label class="upload-btn" for="portfolioMultiUpload" style="display:block; text-align:center; padding:.85rem; border-radius:var(--radius-sm); border:1px dashed var(--border-strong); background:var(--surface); color:var(--text-soft); font-size:.88rem; cursor:pointer; margin:.75rem 0;">+ Upload Multiple Images</label>
             <p class="msg" id="portfolioMultiMsg" style="margin:0 0 .75rem;"></p>
-            <button onclick="savePortfolio()" style="margin-top:.5rem;">Save Ungrouped Items</button>
+            <button onclick="savePortfolio()" style="margin-top:.5rem;">Save ungrouped items</button>
             <p class="msg" id="portfolioMsg"></p>
           </div>
         </div>
@@ -614,26 +614,26 @@
     <!-- MODULES -->
     <div class="tab-section" id="tab-modules">
       <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
-        <button onclick="addModuleRow()" style="width:auto; margin:0;">+ Add Module</button>
+        <button onclick="addModuleRow()" style="width:auto; margin:0;">+ Add module</button>
       </div>
       <div id="moduleEditor"></div>
-      <button onclick="saveModules()" style="margin-top:.5rem;">Save Modules</button>
+      <button onclick="saveModules()" style="margin-top:.5rem;">Save modules</button>
       <p class="msg" id="modulesMsg"></p>
     </div>
 
     <!-- RESOURCES -->
     <div class="tab-section" id="tab-resources">
       <div class="panel" style="margin-bottom:1.5rem;">
-        <h2 style="margin-bottom:1rem;">Add Resource</h2>
+        <h2 style="margin-bottom:1rem;">Add resource</h2>
         <input id="resourceTitle" placeholder="Resource title (e.g. Product Research Sheet)">
         <input id="resourceLink" placeholder="Google Sheets / Docs / Drive link (or upload a file below instead)">
         <label style="display:block; font-size:.8rem; color:var(--text-muted); margin:.5rem 0 .3rem;">Or upload a file directly (skill file, template, etc.) — students will download it from their panel</label>
         <input type="file" id="resourceFile">
-        <button onclick="addResource()">Add Resource</button>
+        <button onclick="addResource()">Add resource</button>
         <p class="msg" id="resourceMsg"></p>
       </div>
       <div class="panel">
-        <h2 style="margin-bottom:1rem;">Current Resources</h2>
+        <h2 style="margin-bottom:1rem;">Current resources</h2>
         <ul class="course-list" id="resourceList"></ul>
       </div>
     </div>
@@ -641,14 +641,14 @@
     <!-- RESOURCE LINKS -->
     <div class="tab-section" id="tab-resourceLinks">
       <div class="panel" style="margin-bottom:1.5rem;">
-        <h2 style="margin-bottom:1rem;">Add Resource Link</h2>
+        <h2 style="margin-bottom:1rem;">Add resource link</h2>
         <input id="resourceLinkTitle" placeholder="Link title (e.g. Helium 10)">
         <input id="resourceLinkUrl" placeholder="https://...">
-        <button onclick="addResourceLink()">Add Link</button>
+        <button onclick="addResourceLink()">Add link</button>
         <p class="msg" id="resourceLinkMsg"></p>
       </div>
       <div class="panel">
-        <h2 style="margin-bottom:1rem;">Current Resource Links</h2>
+        <h2 style="margin-bottom:1rem;">Current resource links</h2>
         <ul class="course-list" id="resourceLinkListUI"></ul>
       </div>
     </div>
@@ -659,7 +659,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="js/firebase-config.js"></script>
-<script src="js/site-content.js?v=24"></script>
+<script src="js/site-content.js?v=25"></script>
 <script src="js/feedback.js"></script>
 <script>
 const SAUDI_OFFSET_MS = 3 * 3600000;
@@ -962,8 +962,8 @@ function loadPartnershipLeads() {
           : '—'}</td>
         <td><span class="status-${p.status === 'new' ? 'pending' : 'approved'}">${p.status === 'partner' ? 'partner' : p.status}</span></td>
         <td>
-          ${p.status === 'new' ? `<button onclick="setPartnershipStatus('${p.id}','contacted')">Mark Contacted</button>` : ''}
-          ${p.status !== 'partner' ? `<button onclick="setPartnershipStatus('${p.id}','partner')">Start Partnership</button>` : ''}
+          ${p.status === 'new' ? `<button onclick="setPartnershipStatus('${p.id}','contacted')">Mark contacted</button>` : ''}
+          ${p.status !== 'partner' ? `<button onclick="setPartnershipStatus('${p.id}','partner')">Start partnership</button>` : ''}
           <button class="danger" onclick="deletePartnershipLead('${p.id}')">Remove</button>
         </td>
       </tr>`).join('');
@@ -1409,11 +1409,11 @@ function renderServiceRows() {
       <input placeholder="Image URL (optional)" value="${(s.imageUrl || '').replace(/"/g, '&quot;')}" oninput="serviceRows[${i}].imageUrl = this.value">
       <label style="display:block; margin:.75rem 0 .4rem; font-size:.8rem; color:var(--text-muted);">Points (shown as numbered list)</label>
       ${pointsHtml}
-      <button onclick="addServicePoint(${i})" style="width:auto; margin:0;">+ Add Point</button>
+      <button onclick="addServicePoint(${i})" style="width:auto; margin:0;">+ Add point</button>
 
       <label style="display:block; margin:.75rem 0 .4rem; font-size:.8rem; color:var(--text-muted);">Required document folders (leave empty if this service needs no documents — customers will only see an upload step at signup if at least one folder is added here)</label>
       ${docFoldersHtml}
-      <button onclick="addServiceDocFolder(${i})" style="width:auto; margin:0;">+ Add Document Folder</button>
+      <button onclick="addServiceDocFolder(${i})" style="width:auto; margin:0;">+ Add document folder</button>
 
       <label style="display:flex; align-items:center; gap:.5rem; margin-top:1rem; font-size:.85rem;">
         <input type="checkbox" style="width:auto; margin:0;" ${s.needsScheduling ? 'checked' : ''} onchange="serviceRows[${i}].needsScheduling = this.checked">
@@ -1516,7 +1516,7 @@ function renderPlanRows() {
 
       <label style="display:block; margin:.75rem 0 .4rem; font-size:.8rem; color:var(--text-muted);">One-time costs (added on top of the base charge)</label>
       ${costsHtml}
-      <button onclick="addPlanCost(${i})" style="width:auto; margin:0 0 .75rem;">+ Add One-Time Cost</button>
+      <button onclick="addPlanCost(${i})" style="width:auto; margin:0 0 .75rem;">+ Add one-time cost</button>
 
       <div style="background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:.75rem 1rem; font-weight:700; display:flex; justify-content:space-between;">
         <span>Total client sees</span>
@@ -1579,7 +1579,7 @@ function renderLlc() {
     </div>
     <div style="display:flex; justify-content:space-between; align-items:center; margin:1rem 0 .75rem;">
       <strong>States</strong>
-      <button onclick="llcData.states.push({ state: '', stateFee: '', agentFee: '', serviceFee: '' }); renderLlc();" style="width:auto; margin:0;">+ Add State</button>
+      <button onclick="llcData.states.push({ state: '', stateFee: '', agentFee: '', serviceFee: '' }); renderLlc();" style="width:auto; margin:0;">+ Add state</button>
     </div>
     ${(d.states || []).map((s, i) => `
     <div class="module-edit-card">
@@ -2069,7 +2069,7 @@ function renderPortfolioFolderRows() {
             <span style="transition:transform .15s; display:inline-block; transform:rotate(${collapsed ? '-90' : '0'}deg);">▾</span>
             <span>${f.name || '(unnamed folder)'} — ${items.length} image${items.length === 1 ? '' : 's'}</span>
           </span>
-          <button class="danger" onclick="event.stopPropagation(); removePortfolioFolder(${fi})">Remove Folder</button>
+          <button class="danger" onclick="event.stopPropagation(); removePortfolioFolder(${fi})">Remove folder</button>
         </div>
         <div style="display:${collapsed ? 'none' : 'block'}; margin-top:1rem;" onclick="event.stopPropagation()">
           <input placeholder="Folder name (e.g. Image Design)" value="${(f.name || '').replace(/"/g, '&quot;')}" oninput="portfolioFolderRows[${fi}].name = this.value">
@@ -2174,7 +2174,7 @@ function renderModuleRows() {
           <div style="border-top:1px solid var(--border); margin-top:1rem; padding-top:1rem;">
             <div class="row-top" style="margin-bottom:.6rem;">
               <span style="font-size:.85rem;">Or break into multiple lessons (optional)</span>
-              <button onclick="addLessonLink(${i})">+ Add Lesson</button>
+              <button onclick="addLessonLink(${i})">+ Add lesson</button>
             </div>
             ${(m.lessonLinks || []).map((l, li) => `
               <div style="display:grid; grid-template-columns:1.2fr 1.6fr .8fr auto; gap:.5rem; margin-bottom:.5rem; align-items:center;">
@@ -2194,7 +2194,7 @@ function renderModuleRows() {
             <div id="driveClassList-${i}"><p style="color:var(--text-faint); font-size:.82rem;">Press "Load list" to see what students see, and to hide a class without touching Drive.</p></div>
           </div>` : ''}
 
-          <button class="danger" onclick="removeModuleRow(${i})">Remove Module</button>
+          <button class="danger" onclick="removeModuleRow(${i})">Remove module</button>
         </div>`;
     }
     const published = m.published !== false;
@@ -2478,7 +2478,7 @@ function renderRevenueChart(paidUsers) {
   const max = Math.max(...months.map(m => m.total), 1);
   el.innerHTML = months.map(m => `
     <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:.5rem;">
-      <div style="width:100%; background:linear-gradient(180deg,var(--accent),var(--accent-orange)); border-radius:6px 6px 0 0; height:${Math.max((m.total / max) * 140, 3)}px;" title="${m.total}"></div>
+      <div style="width:100%; background:var(--accent-orange); border-radius:4px 4px 0 0; height:${Math.max((m.total / max) * 140, 3)}px;" title="${m.total}"></div>
       <span style="color:var(--text-muted); font-size:.75rem;">${m.label}</span>
     </div>`).join('');
 }
@@ -2585,8 +2585,8 @@ function renderUserRows(list) {
       <td>${driveCellHtml(u)}</td>
       <td>
         ${deviceCellHtml(u)}
-        <button class="secondary" onclick="sendPasswordReset('${u.email}')" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">Reset Password</button>
-        <button class="danger" onclick="deleteStudent('${u.id}','${u.email}')" style="width:auto; margin:0; padding:.4rem .7rem; font-size:.78rem; display:block;">Delete Record</button>
+        <button class="secondary" onclick="sendPasswordReset('${u.email}')" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">Reset password</button>
+        <button class="danger" onclick="deleteStudent('${u.id}','${u.email}')" style="width:auto; margin:0; padding:.4rem .7rem; font-size:.78rem; display:block;">Delete record</button>
       </td>`;
     rows.appendChild(tr);
   });
@@ -2825,7 +2825,7 @@ function deviceCellHtml(u) {
   const label = (u.deviceLabel || '').replace(/"/g, '&quot;');
   return `
     <div style="color:var(--success); font-size:.75rem; margin-bottom:.2rem;" title="${label}">Locked to 1 device${when ? ' · ' + when : ''}</div>
-    <button class="secondary" onclick="resetDevice('${u.id}','${u.email}')" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">Reset Device</button>`;
+    <button class="secondary" onclick="resetDevice('${u.id}','${u.email}')" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">Reset device</button>`;
 }
 
 function resetDevice(uid, email) {

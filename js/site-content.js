@@ -25,7 +25,7 @@ function getCoursePricing(course) {
 }
 
 const SITE_CONTENT_DEFAULTS = {
-  theme: { accent: '#2563eb', accentOrange: '#fd7d01', bg: '#ffffff' },
+  theme: { accent: '#b45309', accentOrange: '#fd7d01', bg: '#fbfaf8' },
   social: { facebook: '', instagram: '', whatsapp: '' },
   footer: { tagline: '', email: 'contact@ampplifyacademy.com', phone: '+880 1571 068040', address: 'Rakiza Company LTD, 128 City Road, London, EC1V 2NX, United Kingdom' },
   bankDetails: {
@@ -41,8 +41,8 @@ const SITE_CONTENT_DEFAULTS = {
     heroSubtitle: "Get access to the full Ampplify Academy course library on Google Drive. Sign up, complete your payment, and we'll approve your account so you can start learning."
   },
   course: {
-    heroTitlePrefix: 'Build a Real Amazon Business —',
-    heroHighlight: 'Without the Guesswork',
+    heroTitlePrefix: 'Build a real Amazon business —',
+    heroHighlight: 'without the guesswork',
     heroSubtitle: "A step-by-step Amazon Selling Course that takes you from zero to your first profitable product — sourcing, listings, ads, and scaling, all in one place.",
     priceOld: '1200',
     priceNew: '320',
@@ -90,10 +90,10 @@ const SITE_CONTENT_DEFAULTS = {
     monthlyPlans: [
       { title: 'Performance Management', months: 6, price: '',
         desc: 'Ongoing listing and content work to lift your products\' visibility and conversion.',
-        includes: ['Tittle, Bullet, Description Writing', 'Keyword Research And Listing Optimize', 'Listing Image Design', 'A+ Content Basic Design', 'Store Design'] },
+        includes: ['Title, Bullet, Description Writing', 'Keyword Research And Listing Optimize', 'Listing Image Design', 'A+ Content Basic Design', 'Store Design'] },
       { title: 'Complete Management', months: 6, price: '',
         desc: 'Everything in Performance Management plus advertising and product research, so we run the account end to end.',
-        includes: ['Tittle, Bullet, Description Writing', 'Keyword Research And Listing Optimize', 'Listing Image Design', 'A+ Content Basic Design', 'Store Design',
+        includes: ['Title, Bullet, Description Writing', 'Keyword Research And Listing Optimize', 'Listing Image Design', 'A+ Content Basic Design', 'Store Design',
                    'PPC (Sponsored Products)', 'PPC (Sponsored Brands)', 'PPC (Sponsored Display)', '1 Products Research With Supplier Research'] }
     ],
     monthlyAddons: [
@@ -151,6 +151,11 @@ const SITE_CONTENT_DEFAULTS = {
 function applySiteTheme(theme) {
   if (!theme) return;
   const root = document.documentElement;
+  // Values saved before the 2026-12 redesign (blue accent, pure white page) are the old built-in
+  // defaults, not a choice anyone made, so they no longer override the stylesheet.
+  const LEGACY = ['#2563eb', '#ffffff', '#fff'];
+  theme = Object.assign({}, theme);
+  ['accent', 'bg'].forEach(k => { if (theme[k] && LEGACY.includes(String(theme[k]).toLowerCase())) delete theme[k]; });
   if (theme.accent) root.style.setProperty('--accent', theme.accent);
   if (theme.accentOrange) root.style.setProperty('--accent-orange', theme.accentOrange);
   if (theme.bg) {

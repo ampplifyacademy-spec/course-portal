@@ -26,8 +26,8 @@
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/style.css?v=14">
-<link rel="preload" href="css/animations.css?v=4" as="style">
+<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="preload" href="css/animations.css?v=5" as="style">
 <style>
   body.course-page { display: block; padding: 0; }
   .cnav { display: flex; align-items: center; justify-content: space-between; padding: 1.75rem clamp(1.1rem, 3vw, 4rem); flex-wrap: nowrap; gap: clamp(.6rem, 1.4vw, 1rem); position: relative; }
@@ -45,8 +45,8 @@
   .csection > p.lead { text-align: center; color: var(--text-soft); margin-bottom: 2.75rem; }
 
   .partner-hero { max-width: 760px; margin: 0 auto 3rem; text-align: center; }
-  .partner-hero .badge { display: inline-flex; align-items: center; gap: .5rem; background: var(--info-bg); border: 1px solid rgba(37,99,235,.3); color: var(--info); font: 600 .8rem var(--font-body); padding: .5rem 1rem; border-radius: 999px; margin-bottom: 1.25rem; }
-  .terms-link { display: block; text-align: left; color: var(--accent-orange); font: 800 1.4rem var(--font-display); cursor: pointer; text-decoration: none; }
+  .partner-hero .badge { display: inline-flex; align-items: center; gap: .5rem; background: var(--info-bg); border: 1px solid var(--border); color: var(--info); font: 600 .8rem var(--font-body); padding: .5rem 1rem; border-radius: 999px; margin-bottom: 1.25rem; }
+  .terms-link { display: block; text-align: left; color: var(--accent-orange); font: 600 1.4rem var(--font-display); cursor: pointer; text-decoration: none; }
   .terms-link:hover { opacity: .85; }
   .partner-hero p { color: var(--text-soft); font-size: 1.05rem; line-height: 1.7; }
 
@@ -60,15 +60,15 @@
   .cost-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px solid var(--border); color: var(--text-soft); font-size: .88rem; }
   .cost-list li:last-of-type { border-bottom: none; }
   .cost-list li span:first-child { min-width: 0; }
-  .cost-list li span:last-child { color: var(--accent-orange); font-weight: 700; white-space: nowrap; flex-shrink: 0; }
-  .partner-point p.cost-note { color: var(--danger); font-size: .8rem; line-height: 1.4; font-style: italic; font-weight: 700; margin-top: .6rem; }
-  .cost-list li.cost-total { border-top: 1.5px solid var(--border-strong); margin-top: .3rem; padding-top: .6rem; font-weight: 700; }
+  .cost-list li span:last-child { color: var(--accent-orange); font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+  .partner-point p.cost-note { color: var(--danger); font-size: .8rem; line-height: 1.4; font-style: normal; font-weight: 600; margin-top: .6rem; }
+  .cost-list li.cost-total { border-top: 1.5px solid var(--border-strong); margin-top: .3rem; padding-top: .6rem; font-weight: 600; }
   .cost-list li.cost-total span:first-child { color: var(--text); }
   .cost-list li.cost-total span:last-child { font-size: 1.05rem; }
   .plan-toggle { display: flex; gap: .5rem; margin: .5rem 0 .7rem; flex-wrap: wrap; }
   .plan-toggle-btn { border: 1.5px solid var(--border-strong); background: transparent; color: var(--text-soft); padding: .4rem .85rem; border-radius: 999px; font-size: .82rem; font-weight: 600; cursor: pointer; transition: all .15s ease; }
   .plan-toggle-btn:hover { border-color: var(--accent-orange); color: var(--text); }
-  .plan-toggle-btn.active { background: var(--accent-orange); border-color: var(--accent-orange); color: #fff; }
+  .plan-toggle-btn.active { background: var(--accent-orange); border-color: var(--accent-orange); color: var(--on-accent); }
 
   .partner-form-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; }
   .partner-form-card h3 { font-size: 1.2rem; margin-bottom: .3rem; }
@@ -120,7 +120,7 @@
     .csection { padding: 3rem 1.25rem; }
   }
 </style>
-<link rel="stylesheet" href="css/animations.css?v=4">
+<link rel="stylesheet" href="css/animations.css?v=5">
 </head>
 <body class="course-page">
 
@@ -146,14 +146,14 @@
     <div class="nav-social" id="navSocial"></div>
     <button class="cnav-login secondary" onclick="location.href='login.html'">Log in</button>
     <button class="cnav-cta" onclick="location.href='signup.html'">Sign up</button>
-    <button class="menu-toggle" onclick="toggleMobileNav()" id="menuToggleBtn">☰ Menu</button>
+    <button class="menu-toggle" onclick="toggleMobileNav()" id="menuToggleBtn"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
   </div>
 </nav>
 
 <section class="csection" style="padding-top:3.5rem;">
   <div class="partner-hero">
-    <span class="badge">🤝 No service fee — profit share</span>
-    <h1>Partner With Us</h1>
+    <span class="badge">No service fee, profit share</span>
+    <h1>Partner with us</h1>
     <p>We become your Amazon service provider and build your business with you — account setup, product research, listings, PPC, and scaling. No fee for our service work. Instead, we work on a <strong>35–50% share of the net profit</strong> once your business is live and earning. A <strong>350 SAR starting advance</strong> is taken before product research starts. It is not an extra charge: it is deducted from your product cost later (details below, terms apply).</p>
   </div>
 
@@ -161,7 +161,7 @@
     <div class="partner-points">
       <a class="terms-link" onclick="document.querySelector('.partner-points').scrollIntoView({behavior:'smooth'})">Terms &amp; Conditions</a>
       <div class="partner-point">
-        <span class="icon">💰</span>
+        <span class="icon"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>
         <div>
           <h4>No service fee — a 350 SAR starting advance, credited to your product cost</h4>
           <p>You don't pay us for our service work. We only earn from the profit share when your business earns.</p>
@@ -170,21 +170,21 @@
         </div>
       </div>
       <div class="partner-point">
-        <span class="icon">📊</span>
+        <span class="icon"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span>
         <div>
           <h4>We take 35–50% of the net profit</h4>
           <p>Our share of the net profit starts at a minimum of 35% and goes up to 50%. The exact share depends on scope and your investment budget — we'll agree on this together after your call.</p>
         </div>
       </div>
       <div class="partner-point">
-        <span class="icon">🛠️</span>
+        <span class="icon"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
         <div>
           <h4>Full-service management</h4>
           <p>Account setup, product research, listing optimization, PPC, and ongoing scaling — handled end to end.</p>
         </div>
       </div>
       <div class="partner-point">
-        <span class="icon">🧾</span>
+        <span class="icon"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></svg></span>
         <div>
           <h4>One-time setup costs you'll cover</h4>
           <div class="plan-toggle" id="partnershipPlanToggle" style="display:none;">
@@ -197,7 +197,7 @@
         </div>
       </div>
       <div class="partner-point">
-        <span class="icon">📞</span>
+        <span class="icon"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
         <div>
           <h4>We reach out after you apply</h4>
           <p>Fill the form and we'll contact you on WhatsApp to discuss your budget, marketplace, and next steps.</p>
@@ -206,7 +206,7 @@
     </div>
 
     <div class="partner-form-card">
-      <h3>Apply for Partnership</h3>
+      <h3>Apply for partnership</h3>
       <p>Tell us a bit about your plan — we'll reach out to discuss details.</p>
 
       <label for="partnerName">Full name</label>
@@ -255,7 +255,7 @@
         <span>I have read and agree to the <a onclick="event.preventDefault(); document.querySelector('.partner-points').scrollIntoView({behavior:'smooth'})" href="partnership.html">Terms &amp; Conditions</a></span>
       </label>
 
-      <button onclick="submitPartnership()" style="margin-top:.75rem;">Submit Application</button>
+      <button onclick="submitPartnership()" style="margin-top:.75rem;">Submit application</button>
       <p class="msg" id="partnerMsg"></p>
     </div>
   </div>
@@ -266,11 +266,11 @@
     <div class="footer-col footer-brand">
       <span class="footer-logo"><img class="footer-mark" src="assets/logo-sm.webp" alt="Ampplify Academy" width="933" height="262" loading="lazy" decoding="async"></span>
       <p class="footer-tagline" id="footerTagline">Amazon Seller account management and training, run by working sellers. A trading name of Rakiza Company LTD, United Kingdom.</p>
-      <h4>Social Media</h4>
+      <h4>Social media</h4>
       <div class="nav-social" id="footerSocial"></div>
     </div>
     <div class="footer-col">
-      <h4>Company Info</h4>
+      <h4>Company info</h4>
       <a href="course.html">Home</a>
       <a href="about.html">About Us</a>
       <a href="success-stories.html">Success Stories</a>
@@ -291,7 +291,7 @@
       <a href="privacy.html">Privacy Policy</a>
     </div>
     <div class="footer-col">
-      <h4>Our Services</h4>
+      <h4>Our services</h4>
       <a href="services.html">Account Management</a>
       <a href="services.html">Listing &amp; A+ Content</a>
       <a href="services.html">PPC Advertising</a>
@@ -301,7 +301,7 @@
       <a href="tools.html">Seller Tools</a>
     </div>
     <div class="footer-col footer-contact">
-      <h4>Get in Touch</h4>
+      <h4>Get in touch</h4>
       <p class="contact-note">Questions about your Amazon account? Write or call us &mdash; we answer within one business day.</p>
       <div id="footerContactDetails">
         <p id="footerAddress"><span class="ficon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span><span>Rakiza Company LTD, 128 City Road, London, EC1V 2NX, United Kingdom</span></p>
@@ -320,9 +320,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 <script src="js/firebase-config.js" defer></script>
-<script src="js/site-content.js?v=24" defer></script>
+<script src="js/site-content.js?v=25" defer></script>
 <script src="js/country-codes.js" defer></script>
 <script src="js/partnership-page.js?v=1" defer></script>
-<script src="js/animations.js?v=1" defer></script>
+<script src="js/animations.js?v=2" defer></script>
 </body>
 </html>

@@ -20,7 +20,7 @@ function toggleModuleShowMore() {
   if (!hidden.length || !btn) return;
   const isHidden = hidden[0].style.display === 'none';
   hidden.forEach(el => { el.style.display = isHidden ? '' : 'none'; });
-  btn.textContent = isHidden ? 'Show Less ▴' : `Show ${hidden.length} More Modules ▾`;
+  btn.textContent = isHidden ? 'Show less' : `Show ${hidden.length} more modules`;
 }
 
 let offerCountdownTimer = null;
@@ -85,15 +85,15 @@ loadSiteContentFast().then(content => {
     const nNow = parseFloat(p.current), nOld = parseFloat(p.strike);
     if (p.strike && nOld > nNow) {
       hOld.textContent = p.strike + ' ' + c.currency; hOld.style.display = '';
-      hOff.textContent = Math.round((1 - nNow / nOld) * 100) + '% OFF'; hOff.style.display = '';
+      hOff.textContent = Math.round((1 - nNow / nOld) * 100) + '% off'; hOff.style.display = '';
     } else { hOld.style.display = 'none'; hOff.style.display = 'none'; }
   };
   renderCoursePrices();
   startOfferCountdown(c.offerEndsAt);
-  document.getElementById('priceFeatures').innerHTML = (c.priceFeatures || []).map(f => `<div><span>✓</span>${f}</div>`).join('');
+  document.getElementById('priceFeatures').innerHTML = (c.priceFeatures || []).map(f => `<div><span class="tick" aria-hidden="true"></span>${f}</div>`).join('');
 
   document.getElementById('moduleCountLead').textContent = c.curriculumTopics.length + ' modules. Lifetime access. Real templates and tools included.';
-  document.getElementById('heroModuleCountChip').textContent = '🎓 ' + c.curriculumTopics.length + '+ Modules';
+  document.getElementById('heroModuleCountChip').textContent = c.curriculumTopics.length + ' modules';
   const VISIBLE_MODULE_COUNT = 4;
   const cardsHtml = c.curriculumTopics.map((m, i) => `
     <details class="module-card${i >= VISIBLE_MODULE_COUNT ? ' module-hidden' : ''}"${i >= VISIBLE_MODULE_COUNT ? ' style="display:none;"' : ''}>
@@ -109,13 +109,12 @@ loadSiteContentFast().then(content => {
     </details>`).join('');
   const extraCount = c.curriculumTopics.length - VISIBLE_MODULE_COUNT;
   const showMoreBtn = extraCount > 0
-    ? `<button type="button" class="secondary" id="moduleShowMoreBtn" onclick="toggleModuleShowMore()" style="width:auto; margin:.5rem auto 0; display:block;">Show ${extraCount} More Modules ▾</button>`
+    ? `<button type="button" class="secondary" id="moduleShowMoreBtn" onclick="toggleModuleShowMore()" style="width:auto; margin:.5rem auto 0; display:block;">Show ${extraCount} more modules</button>`
     : '';
   document.getElementById('moduleGrid').innerHTML = cardsHtml + showMoreBtn;
 
   const manualCards = c.testimonials.map(t => `
     <div class="testimonial-card">
-      <div class="stars">★★★★★</div>
       <p>"${t.quote}"</p>
       <div class="tname">${t.name}</div>
       <div class="tresult">${t.result}</div>

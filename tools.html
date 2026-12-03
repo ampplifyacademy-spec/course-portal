@@ -26,8 +26,8 @@
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/style.css?v=14">
-<link rel="preload" href="css/animations.css?v=4" as="style">
+<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="preload" href="css/animations.css?v=5" as="style">
 <style>
   body.course-page { display: block; padding: 0; }
   .cnav { display: flex; align-items: center; justify-content: space-between; padding: 1.75rem clamp(1.1rem, 3vw, 4rem); flex-wrap: nowrap; gap: clamp(.6rem, 1.4vw, 1rem); position: relative; }
@@ -49,11 +49,11 @@
   .tool-card .body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
   .tool-card h4 { font-size: 1.1rem; margin-bottom: .5rem; }
   .tool-card p.desc { color: var(--text-soft); font-size: .9rem; line-height: 1.6; flex: 1; }
-  .tool-price { color: var(--accent-orange); font: 800 1.3rem var(--font-display); margin: .9rem 0 0; }
+  .tool-price { color: var(--accent-orange); font: 600 1.3rem var(--font-display); margin: .9rem 0 0; }
   .tool-price span { font-size: .85rem; color: var(--text-muted); font-weight: 600; }
   .tool-note { font-size: .78rem; color: var(--text-muted); margin: .5rem 0 0; }
   .tool-card button { margin-top: 1rem; }
-  .cta-band { background: linear-gradient(135deg, rgba(37,99,235,.13), rgba(253,125,1,.13)); padding: 3.5rem 4rem; text-align: center; }
+  .cta-band { background: var(--surface-alt); padding: 3.5rem 4rem; text-align: center; }
   .cta-band h3 { font-size: 1.9rem; margin-bottom: .75rem; }
   .cta-band button { width: auto; margin: 0 auto; padding: 1rem 2.25rem; }
   /* Eleven links plus a logo, social icons and two buttons need about 1600px.
@@ -89,7 +89,7 @@
     .tool-card button { padding: .8rem 1rem; font-size: .9rem; }
   }
 </style>
-<link rel="stylesheet" href="css/animations.css?v=4">
+<link rel="stylesheet" href="css/animations.css?v=5">
 </head>
 <body class="course-page">
 
@@ -115,19 +115,19 @@
     <div class="nav-social" id="navSocial"></div>
     <button class="cnav-login secondary" onclick="location.href='login.html'">Log in</button>
     <button class="cnav-cta" onclick="location.href='signup.html'">Sign up</button>
-    <button class="menu-toggle" onclick="toggleMobileNav()" id="menuToggleBtn">☰ Menu</button>
+    <button class="menu-toggle" onclick="toggleMobileNav()" id="menuToggleBtn"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
   </div>
 </nav>
 
 <section class="csection" style="padding-top:3.5rem;">
-  <h1>Our Tools</h1>
+  <h1>Our tools</h1>
   <p class="lead">Software and templates we build and use in our own Amazon account management work, offered to sellers who want to run parts of the process themselves. Every tool listed here is maintained by Ampplify Academy (Rakiza Company LTD) and comes with setup instructions and support by email at contact@ampplifyacademy.com.</p>
   <div class="tool-grid" id="toolGrid"></div>
 </section>
 
 <div class="cta-band">
   <h3>Want to get started?</h3>
-  <button onclick="location.href='signup.html'">Enroll Now</button>
+  <button onclick="location.href='signup.html'">Enroll now</button>
 </div>
 
 <footer class="site-footer" id="siteFooter">
@@ -135,11 +135,11 @@
     <div class="footer-col footer-brand">
       <span class="footer-logo"><img class="footer-mark" src="assets/logo-sm.webp" alt="Ampplify Academy" width="933" height="262" loading="lazy" decoding="async"></span>
       <p class="footer-tagline" id="footerTagline">Amazon Seller account management and training, run by working sellers. A trading name of Rakiza Company LTD, United Kingdom.</p>
-      <h4>Social Media</h4>
+      <h4>Social media</h4>
       <div class="nav-social" id="footerSocial"></div>
     </div>
     <div class="footer-col">
-      <h4>Company Info</h4>
+      <h4>Company info</h4>
       <a href="course.html">Home</a>
       <a href="about.html">About Us</a>
       <a href="success-stories.html">Success Stories</a>
@@ -160,7 +160,7 @@
       <a href="privacy.html">Privacy Policy</a>
     </div>
     <div class="footer-col">
-      <h4>Our Services</h4>
+      <h4>Our services</h4>
       <a href="services.html">Account Management</a>
       <a href="services.html">Listing &amp; A+ Content</a>
       <a href="services.html">PPC Advertising</a>
@@ -170,7 +170,7 @@
       <a href="tools.html">Seller Tools</a>
     </div>
     <div class="footer-col footer-contact">
-      <h4>Get in Touch</h4>
+      <h4>Get in touch</h4>
       <p class="contact-note">Questions about your Amazon account? Write or call us &mdash; we answer within one business day.</p>
       <div id="footerContactDetails">
         <p id="footerAddress"><span class="ficon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span><span>Rakiza Company LTD, 128 City Road, London, EC1V 2NX, United Kingdom</span></p>
@@ -189,8 +189,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 <script src="js/firebase-config.js" defer></script>
-<script src="js/site-content.js?v=24" defer></script>
+<script src="js/site-content.js?v=25" defer></script>
 <script src="js/tools-page.js?v=1" defer></script>
-<script src="js/animations.js?v=1" defer></script>
+<script src="js/animations.js?v=2" defer></script>
 </body>
 </html>

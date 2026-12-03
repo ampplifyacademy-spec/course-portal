@@ -23,26 +23,26 @@
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/style.css?v=14">
-<link rel="preload" href="css/animations.css?v=4" as="style">
+<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="preload" href="css/animations.css?v=5" as="style">
 <style>
   .progress-badge { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .9rem 1.25rem; text-align: right; }
   .progress-badge .label { color: var(--text-muted); font-size: .78rem; margin-bottom: .25rem; }
-  .progress-badge .value { font: 800 1.4rem var(--font-display); color: var(--accent); }
+  .progress-badge .value { font: 600 1.4rem var(--font-display); color: var(--accent); }
   .batch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
   .batch-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; min-height: 356px; box-shadow: var(--shadow-sm); transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease; }
   .batch-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: var(--shadow-md); }
   .batch-thumb { position: relative; width: 100%; height: 150px; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; flex-shrink: 0; object-fit: cover; }
   .batch-card .body { padding: 1.25rem 1.4rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
   .batch-card h3 { font-size: 1.05rem; margin-bottom: .4rem; }
-  .batch-name-tag { display: block; color: var(--accent); font: 700 1.05rem var(--font-display); margin-bottom: .6rem; }
+  .batch-name-tag { display: block; color: var(--accent); font: 600 1.05rem var(--font-display); margin-bottom: .6rem; }
   .batch-card-top p { color: var(--text-muted); font-size: .87rem; }
   .batch-progress { display: flex; align-items: center; gap: .6rem; width: 100%; margin-top: auto; padding-top: .9rem; border-top: 1px solid var(--border); }
   .batch-progress .bar { flex: 1; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
-  .batch-progress .bar .fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-orange)); }
+  .batch-progress .bar .fill { height: 100%; background: var(--accent-orange); }
   .batch-progress span { color: var(--text-muted); font-size: .78rem; white-space: nowrap; font-weight: 600; }
   .batch-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-  .batch-panel-head { display: flex; align-items: center; gap: .9rem; padding: 1.1rem 1.6rem; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 1rem; }
+  .batch-panel-head { display: flex; align-items: center; gap: .9rem; padding: 1.1rem 1.6rem; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 1rem; }
   .batch-panel-back { background: none; border: 1px solid var(--border-strong); color: var(--text-muted); width: auto; margin: 0; padding: .4rem .8rem; font-size: .8rem; border-radius: var(--radius-sm); cursor: pointer; }
   .batch-panel-back:hover { border-color: var(--accent); color: var(--accent); }
   .class-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.6rem; border-bottom: 1px solid var(--border); cursor: pointer; transition: background .15s ease; }
@@ -59,7 +59,7 @@
   .player-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(9,12,20,.93); display: none; flex-direction: column; padding: 1rem; }
   .player-overlay.open { display: flex; }
   .player-bar { display: flex; align-items: center; gap: 1rem; color: #fff; padding: .25rem .25rem .75rem; }
-  .player-bar .player-title { font: 700 1rem var(--font-display); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .player-bar .player-title { font: 600 1rem var(--font-display); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .player-bar button, .player-bar a button { width: auto; margin: 0; padding: .45rem 1rem; font-size: .82rem; }
   .player-frame { flex: 1; background: #000; border-radius: var(--radius-sm); overflow: hidden; }
   .player-frame iframe { width: 100%; height: 100%; border: none; }
@@ -77,18 +77,18 @@
   .resource-row { display: flex; justify-content: space-between; align-items: center; padding: .9rem 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: .6rem; }
   .resource-row a button { width: auto; margin: 0; padding: .4rem .9rem; font-size: .82rem; }
 </style>
-<link rel="stylesheet" href="css/animations.css?v=4">
+<link rel="stylesheet" href="css/animations.css?v=5">
 </head>
 <body class="admin-shell">
 <div class="admin-shell-grid">
 
   <div class="sidebar">
     <span class="brand"><span class="logo" aria-label="Ampplify Academy"><span class="logo-word"><span class="logo-a">A</span>MPPLIFY</span><span class="logo-sub">ACADEMY</span></span></span>
-    <div class="nav-item active" data-tab="dashboard" onclick="switchStudentTab('dashboard')"><span>🏠</span><span>Dashboard</span></div>
-    <div class="nav-item" data-tab="tool" id="navTool" style="display:none;" onclick="switchStudentTab('tool')"><span>🛠️</span><span>My Tool</span></div>
-    <div class="nav-item" data-tab="resources" onclick="switchStudentTab('resources')"><span>📄</span><span>Resources</span></div>
-    <div class="nav-item" data-tab="resourceLinks" onclick="switchStudentTab('resourceLinks')"><span>🔗</span><span>Resource Link</span></div>
-    <div class="nav-item" data-tab="settings" onclick="switchStudentTab('settings')"><span>⚙️</span><span>Settings</span></div>
+    <div class="nav-item active" data-tab="dashboard" onclick="switchStudentTab('dashboard')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>Dashboard</span></div>
+    <div class="nav-item" data-tab="tool" id="navTool" style="display:none;" onclick="switchStudentTab('tool')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span>My Tool</span></div>
+    <div class="nav-item" data-tab="resources" onclick="switchStudentTab('resources')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></span><span>Resources</span></div>
+    <div class="nav-item" data-tab="resourceLinks" onclick="switchStudentTab('resourceLinks')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span>Resource Link</span></div>
+    <div class="nav-item" data-tab="settings" onclick="switchStudentTab('settings')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg></span><span>Settings</span></div>
     <div class="sidebar-footer">
       <div class="avatar" id="studentAvatar">S</div>
       <div>
@@ -96,7 +96,7 @@
         <div class="role" id="studentBatchLabel">—</div>
       </div>
     </div>
-    <button class="secondary" style="margin-top:1rem;" onclick="doLogout()">Log Out</button>
+    <button class="secondary" style="margin-top:1rem;" onclick="doLogout()">Log out</button>
   </div>
 
   <div class="admin-main">
@@ -143,19 +143,19 @@
 
     <div class="tab-section" id="tab-resourceLinks">
       <div class="panel">
-        <h2 style="margin-bottom:1rem;">Resource Link</h2>
+        <h2 style="margin-bottom:1rem;">Resource link</h2>
         <div id="resourceLinkWrap"></div>
       </div>
     </div>
 
     <div class="tab-section" id="tab-settings">
       <div class="panel">
-        <h2 style="margin-bottom:1rem;">Change Password</h2>
+        <h2 style="margin-bottom:1rem;">Change password</h2>
         <label>Current password</label>
         <input id="currentPassword" type="password" placeholder="Current password">
         <label>New password</label>
         <input id="newPassword" type="password" placeholder="New password (min 6 characters)">
-        <button onclick="changePassword()">Update Password</button>
+        <button onclick="changePassword()">Update password</button>
         <p class="msg" id="passwordMsg"></p>
       </div>
     </div>
@@ -166,7 +166,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="js/firebase-config.js"></script>
-<script src="js/site-content.js?v=24"></script>
+<script src="js/site-content.js?v=25"></script>
 <script>
 let batchThumbUrl = null;
 loadSiteContent().then(content => {
@@ -248,7 +248,7 @@ auth.onAuthStateChanged(user => {
       document.getElementById('toolPanel').innerHTML = `
         <h2 style="margin-bottom:.5rem;">${data.toolName || 'Your Tool'}</h2>
         <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1.25rem;">${data.toolPrice ? data.toolPrice + ' ' + (data.toolCurrency || '') + ' / month subscription' : ''}</p>
-        <a href="${courseLink(data.toolLink)}" target="_blank"><button style="width:auto;">Open Tool</button></a>`;
+        <a href="${courseLink(data.toolLink)}" target="_blank"><button style="width:auto;">Open tool</button></a>`;
     }
 
     loadAllBatches(data.blockedCourses || []);
@@ -442,20 +442,14 @@ function renderBatchGrid() {
     return;
   }
 
-  const BATCH_THUMBS = [
-    { emoji: '🎓', gradient: 'linear-gradient(135deg,#2563eb,#5fd0ff)' },
-    { emoji: '📚', gradient: 'linear-gradient(135deg,#fd7d01,#ffab5c)' },
-    { emoji: '🚀', gradient: 'linear-gradient(135deg,#16a34a,#5fe0a0)' },
-    { emoji: '🛠️', gradient: 'linear-gradient(135deg,#7c3aed,#c084fc)' }
-  ];
+  const BATCH_ICON = '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>';
   const grid = currentBatchGroups.map((g, i) => {
     const total = g.classes.length;
     const completedCount = g.classes.filter(c => completedClasses.includes(c.id)).length;
     const pct = total ? Math.round((completedCount / total) * 100) : 0;
-    const thumb = BATCH_THUMBS[i % BATCH_THUMBS.length];
     const thumbHtml = batchThumbUrl
       ? `<img class="batch-thumb" src="${batchThumbUrl}" alt="">`
-      : `<div class="batch-thumb" style="background:${thumb.gradient};">${thumb.emoji}</div>`;
+      : `<div class="batch-thumb">${BATCH_ICON}</div>`;
     return `
     <div class="batch-card" onclick="selectBatch('${g.key}')">
       ${thumbHtml}
@@ -604,6 +598,6 @@ function doLogout() {
   auth.signOut().then(() => location.href = 'login.html');
 }
 </script>
-<script src="js/animations.js?v=1" defer></script>
+<script src="js/animations.js?v=2" defer></script>
 </body>
 </html>
