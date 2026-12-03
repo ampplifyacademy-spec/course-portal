@@ -81,3 +81,5 @@ details summary span { color: var(--text-muted); }
 /* Eleven links, the social icons and two buttons only fit side by side from
    about 1560px; below that the icons step out so the enrol button never clips. */
 @media (max-width: 1560px) { .cnav .nav-social { display: none; } }
+.chero-trust { display: block !important; line-height: 1.6; }
+.hero-price-old { color: var(--text-muted) !important; text-decoration-color: var(--text-muted) !important; font-weight: 400 !important; }

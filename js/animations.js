@@ -42,6 +42,11 @@
   function prep(el) {
     if (el.__rv || el.closest(SKIP)) return;
     el.__rv = true;
+    // whatever is already on the first screen stays put; only content further down fades in
+    if (!revealReady) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) return;
+    }
     el.classList.add('rv');
     io.observe(el);
   }
@@ -53,7 +58,9 @@
     for (var i = 0; i < found.length; i++) prep(found[i]);
   }
 
+  var revealReady = false;
   scan(document.body);
+  revealReady = true;
 
   var pending = [], queued = false;
   new MutationObserver(function (records) {

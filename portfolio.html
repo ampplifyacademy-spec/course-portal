@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="css/style.css?v=16">
-<link rel="preload" href="css/animations.css?v=5" as="style">
+<link rel="preload" href="css/animations.css?v=6" as="style">
 <style>
   body.course-page { display: block; padding: 0; position: relative; }
   .cnav { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem clamp(1.1rem, 3vw, 4rem); flex-wrap: nowrap; gap: clamp(.6rem, 1.4vw, 1rem); position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.9); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--border); }
@@ -35,7 +35,7 @@
   /* The header already carries Log in and Enroll Now as buttons; the text
      links are for the dropdown, where the buttons are hidden. */
   .cnav-links a[href="login.html"], .cnav-links a[href="signup.html"] { display: none; }
-  .cnav-links a { color: var(--accent-orange); text-decoration: none; cursor: pointer; }
+  .cnav-links a { color: var(--accent); text-decoration: none; cursor: pointer; }
   .cnav-links a:hover { color: var(--accent); }
   .cnav button, .cta-band button { width: auto; margin-top: 0; }
   .cnav-cta { border-radius: 999px !important; padding: .7rem 1.5rem !important; }
@@ -70,7 +70,7 @@
   .section-label:first-child { margin-top: 0; }
   .work-type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto 1rem; }
   .work-type { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; }
-  .work-type h4 { font-size: 1rem; margin-bottom: .5rem; color: var(--accent-orange); }
+  .work-type h4 { font-size: 1rem; margin-bottom: .5rem; color: var(--accent); }
   .work-type p { color: var(--text-soft); font-size: .88rem; line-height: 1.65; }
   .portfolio-card .meta { color: var(--text-muted); font-size: .78rem; margin-bottom: .35rem; }
   .portfolio-card .result { color: var(--accent); font-weight: 600; font-size: .85rem; margin-top: .5rem; }
@@ -110,7 +110,7 @@
     .folder-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 110px)); gap: 1rem; }
   }
 </style>
-<link rel="stylesheet" href="css/animations.css?v=5">
+<link rel="stylesheet" href="css/animations.css?v=6">
 </head>
 <body class="course-page">
 
@@ -236,6 +236,6 @@
 <script src="js/firebase-config.js" defer></script>
 <script src="js/site-content.js?v=25" defer></script>
 <script src="js/portfolio-page.js?v=1" defer></script>
-<script src="js/animations.js?v=2" defer></script>
+<script src="js/animations.js?v=3" defer></script>
 </body>
 </html>
