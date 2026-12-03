@@ -50,8 +50,8 @@ loadSiteContentFast().then(content => {
         ${included.length ? `<ul class="plan-included-list">${included.map(s => `<li><span class="check-mark">✓</span>${s}</li>`).join('')}</ul>` : ''}
         ${costs.map(ct => `<div class="plan-cost-row"><span>${ct.label}</span><span>${ct.amount || 0} ${currency}</span></div>`).join('')}
         <div class="plan-total-row"><span>Total</span><span>${formatMoney(total)} ${currency}</span></div>
-        <p class="plan-note">Note: If you don't already have an Amazon Seller Account, a one-time charge of 200 SAR applies to set one up.</p>
-        <button onclick="choosePlan(${i})">Choose This Plan</button>
+        ${included.some(s => /seller account setup/i.test(s)) ? '' : `<p class="plan-note">Note: If you don't already have an Amazon Seller Account, a one-time charge of 200 SAR applies to set one up.</p>`}
+        <button onclick="choosePlan(${i})">Choose this plan</button>
       </div>`;
     }).join('');
   }
