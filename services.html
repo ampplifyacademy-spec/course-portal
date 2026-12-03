@@ -86,6 +86,7 @@
   .service-price-old { text-decoration: line-through; text-decoration-color: var(--danger); color: var(--text-faint); font-size: .85rem; font-weight: 600; }
 
   .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1140px; margin: 0 auto; }
+  @media (min-width: 861px) { #planGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } }
   .plan-card { background: var(--surface-alt); border: 1.5px solid rgba(253,125,1,.35); border-radius: var(--radius-lg); padding: 1.75rem; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: box-shadow .15s; }
   .plan-card:hover { box-shadow: var(--shadow-md); }
   .plan-card h4 { font-size: 1.2rem; margin-bottom: .4rem; }
