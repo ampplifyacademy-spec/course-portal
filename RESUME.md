@@ -91,6 +91,7 @@ Next: after the listing is visible, add the SPN badge/line to the website; chang
 - 2026-11-11: Amazon account health and suspensions — https://ampplifyacademy.com/amazon-account-health-and-suspensions.html (was "Crawled - currently not indexed"; Request indexing done 2026-11-16)
 - 2026-11-16: Amazon product research basics (demand, competition, margin) — https://ampplifyacademy.com/amazon-product-research-basics.html (live 200; Request indexing done 2026-11-16)
 - 2026-11-23: Amazon FBA fees explained — https://ampplifyacademy.com/amazon-fba-fees-explained.html (live 200; Request indexing done 2026-11-23, property https://ampplifyacademy.com/)
+- 2026-12-07: Sponsored Brands and Brand Stores basics — https://ampplifyacademy.com/amazon-sponsored-brands-and-brand-stores.html (live 200; Request indexing done 2026-12-07: yes)
 - 2026-11-16: Bing Webmaster sitemap.xml resubmitted (Processing; 18 URLs discovered before resubmit).
 - Search Console 2026-10-21: 10 indexed, 2 not indexed, 0 clicks. Still TODO: Bing sitemap submit, backlinks (Facebook, YouTube, X, Crunchbase, Medium, LinkedIn personal profile website field), LinkedIn Company Page blocked.
 
