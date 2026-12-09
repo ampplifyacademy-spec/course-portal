@@ -3,7 +3,8 @@ Usage: python scripts/make_guide.py scripts/guides/<slug>.json
 JSON: slug, title, description, headline, date (YYYY-MM-DD), minutes, link_label, body_html, cta_html
 After stamping: rebuild the guides hub (guides.html, linked once from every footer)
 and add the page to sitemap.xml and llms.txt (this script does all three).
-Rebuild only the hub: python scripts/make_guide.py --hub"""
+Rebuild only the hub: python scripts/make_guide.py --hub
+Pages with <meta name="hub" content="hide"> (country/language landing pages) are left out of the hub."""
 import json, re, sys, glob, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,6 +18,7 @@ def build_hub():
     items = []
     for f in glob.glob(os.path.join(ROOT, '*.html')):
         s = open(f, encoding='utf-8').read()
+        if '<meta name="hub" content="hide">' in s: continue  # country/language landing pages: sitemap only
         m = re.search(r'<script type="application/ld\+json">(\{[^<]*"@type": "Article"[^<]*\})</script>', s)
         if not m: continue
         d = json.loads(m.group(1))
