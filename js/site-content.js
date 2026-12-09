@@ -120,6 +120,7 @@ const SITE_CONTENT_DEFAULTS = {
         'Registered agent for the first year',
         'Your own business address (own suite number, not shared with other clients) with mail scanning, 15 scans a year',
         'EIN application handled by us',
+        'A US phone number for your business',
         'Copies of all filed documents',
         'The total above is your full cost for year 1'
       ],
