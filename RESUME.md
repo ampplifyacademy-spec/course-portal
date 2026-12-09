@@ -133,3 +133,9 @@ Public SPN search (Advertising Optimization, provider name "Ampplify Academy") n
 - 2026-12-09 backlinks: Medium imports (canonical to our pages, title suffix removed, 3 topics each): KSA/UAE 2026 update, FBA fees, FBA vs FBM, UK Ltd, Brand Registry. The older KSA/UAE Medium post (Oct 6) is a duplicate; Medium offers only Delete (no unlist), left as is (canonical also points to our page). Still to import later (max ~5 a day): account health, product research, sponsored brands, give-access, Bangladesh guide. Medium bio already set.
 - Directories: Clutch free profile has no website link, skipped. GoodFirms signup form prefilled (name, company, website, contact@ email), password left to the user. Creating new accounts via "Continue with Google" (Quora) is blocked by the auto-mode classifier, so new accounts (Quora, Pinterest, Trustpilot, YouTube, X, GoodFirms) must be created by the user; after that Claude can post/fill profiles.
 - fa10d1d: new guide sell-on-amazon-from-bangladesh.html (FAQPage JSON-LD), areaServed now includes Bangladesh and Worldwide (index, about). Request indexing done. Bing Webmaster session signed out; Bing URL submission not done.
+
+## 9 Dec 2026 (later)
+- Country landing pages live (sitemap only, hidden from hub/nav via `<meta name="hub" content="hide">`): amazon-seller-guide-bangladesh-bangla (bn), amazon-seller-guide-saudi-arabia-uae-arabic (ar, rtl), sell-on-amazon-usa-from-abroad, sell-on-amazon-uk-from-abroad. hreflang pairs with the English BD and KSA guides. Indexing requested in Google + Bing.
+- GoodFirms services: Business Services 50% (E-commerce Consulting), Digital Marketing 35% (Amazon), SEO 15% (Amazon SEO Services). Listing pending review.
+- Quora answer posted on "How do I sell on Amazon from Bangladesh?".
+- Next: Medium imports (account health, product research, sponsored brands, give-access, Bangladesh), more directories via Google sign-in.
