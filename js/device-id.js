@@ -26,5 +26,7 @@ function ensureDeviceId(uid) {
   try { localStorage.setItem(key, id); } catch (e) { /* the cookie may still hold it */ }
   document.cookie = key + '=' + encodeURIComponent(id) + '; max-age=34560000; path=/; SameSite=Lax' +
     (location.protocol === 'https:' ? '; Secure' : '');
+  // Ask the browser not to evict this site's data when the phone runs low on space.
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   return savedDeviceId(uid) === id ? id : null;
 }
