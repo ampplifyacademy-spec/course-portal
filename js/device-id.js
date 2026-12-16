@@ -21,12 +21,27 @@ function savedDeviceId(uid) {
 // keeps nothing at all, so it must not be allowed to claim an account.
 function ensureDeviceId(uid) {
   const key = 'device_' + uid;
-  const id = savedDeviceId(uid) ||
-    (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
-  try { localStorage.setItem(key, id); } catch (e) { /* the cookie may still hold it */ }
+  const known = savedDeviceId(uid);
+  const id = known || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+  try {
+    localStorage.setItem(key, id);
+    if (!known) localStorage.setItem('deviceSince_' + uid, new Date().toISOString());
+  } catch (e) { /* the cookie may still hold it */ }
   document.cookie = key + '=' + encodeURIComponent(id) + '; max-age=34560000; path=/; SameSite=Lax' +
     (location.protocol === 'https:' ? '; Secure' : '');
   // Ask the browser not to evict this site's data when the phone runs low on space.
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   return savedDeviceId(uid) === id ? id : null;
+}
+
+// Shown on the blocked card and sent with the WhatsApp message, so support can
+// tell why a browser was refused: "since" is when this browser got its id. A
+// "since" that is always a minute ago means its data keeps being wiped; an older
+// one means the account was claimed from a different phone or browser.
+function deviceSupportCode(uid, claimed) {
+  let since = null;
+  try { since = localStorage.getItem('deviceSince_' + uid); } catch (e) { /* storage blocked */ }
+  return 'locked ' + String(claimed || 'none').slice(0, 6) +
+    ' / this ' + String(savedDeviceId(uid) || 'none').slice(0, 6) +
+    ' / since ' + (since ? since.slice(0, 16).replace('T', ' ') + ' UTC' : 'unknown');
 }

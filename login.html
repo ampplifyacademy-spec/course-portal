@@ -83,6 +83,7 @@
        stays with the student who bought it.</p>
     <p class="device-hint">Changed phone or laptop, or cleared your browser data?
        Message us and we will move your account across in a minute.</p>
+    <p style="font-size:.75rem;">Support code: <b id="deviceCode"></b></p>
     <a class="device-wa" id="deviceWhatsapp" target="_blank" rel="noopener">Message support on WhatsApp</a>
     <button class="secondary" onclick="document.getElementById('deviceBlock').classList.remove('open'); document.body.style.overflow='';">Close</button>
   </div>
@@ -104,7 +105,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="js/firebase-config.js"></script>
-<script src="js/device-id.js?v=2"></script>
+<script src="js/device-id.js?v=3"></script>
 <script src="js/site-content.js?v=27"></script>
 <script>
 loadSiteContent();
@@ -185,6 +186,9 @@ function signInProblem(err) {
  * panel has a "Reset device" button.
  */
 function deviceCheck(uid, data) {
+  // Set by the admin for a student whose phone cannot keep an id. They are still
+  // limited to one browser at a time: a new sign-in closes the previous one.
+  if (data.deviceFree) return { ok: true, claim: false };
   const mine = ensureDeviceId(uid);
   if (!mine) return { ok: false, noStorage: true };
   const claimed = data.deviceId;
@@ -199,9 +203,11 @@ function deviceCheck(uid, data) {
 
 // The same card the dashboard shows, so a blocked device is told the same thing
 // in the same way wherever it happens to land.
-function showDeviceBlock() {
+function showDeviceBlock(uid, claimed) {
   const wa = document.getElementById('deviceWhatsapp');
-  const note = encodeURIComponent('Hi, I have changed my device. Please register my new device so I can open my course dashboard again.');
+  const code = deviceSupportCode(uid, claimed);
+  document.getElementById('deviceCode').textContent = code;
+  const note = encodeURIComponent('Hi, I have changed my device. Please register my new device so I can open my course dashboard again. Support code: ' + code);
   document.getElementById('deviceBlock').classList.add('open');
   document.body.style.overflow = 'hidden';
 
@@ -235,7 +241,7 @@ function afterSignIn(user, msg) {
         return auth.signOut();
       }
       if (!check.ok) {
-        showDeviceBlock();
+        showDeviceBlock(user.uid, doc.data().deviceId);
         msg.textContent = '';
         return auth.signOut();
       }
@@ -246,8 +252,9 @@ function afterSignIn(user, msg) {
         update.deviceLabel = navigator.userAgent.slice(0, 120);
         update.deviceClaimedAt = new Date().toISOString();
       }
+      // Saved before the write for the same reason as the device id.
+      localStorage.setItem('session_' + user.uid, sessionId);
       return db.collection('users').doc(user.uid).update(update).then(() => {
-        localStorage.setItem('session_' + user.uid, sessionId);
         location.href = 'student.html';
       });
     }

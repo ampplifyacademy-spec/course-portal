@@ -2818,14 +2818,32 @@ function setStatus(uid, status) {
 // claim cleared, which is what this button does.
 function deviceCellHtml(u) {
   if (u.status !== 'approved') return '';
+  const freeBtn = on => `<button class="secondary" onclick="setDeviceFree('${u.id}','${u.email}',${on})" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">${on ? 'Allow any device' : 'Lock to 1 device'}</button>`;
+  if (u.deviceFree) {
+    return '<div style="color:var(--warning); font-size:.75rem; margin-bottom:.2rem;">Any device · one at a time</div>' + freeBtn(false);
+  }
   if (!u.deviceId) {
-    return '<div style="color:var(--text-muted); font-size:.75rem; margin-bottom:.3rem;">No device yet</div>';
+    return '<div style="color:var(--text-muted); font-size:.75rem; margin-bottom:.3rem;">No device yet</div>' + freeBtn(true);
   }
   const when = u.deviceClaimedAt ? new Date(u.deviceClaimedAt).toLocaleDateString() : '';
   const label = (u.deviceLabel || '').replace(/"/g, '&quot;');
   return `
     <div style="color:var(--success); font-size:.75rem; margin-bottom:.2rem;" title="${label}">Locked to 1 device${when ? ' · ' + when : ''}</div>
-    <button class="secondary" onclick="resetDevice('${u.id}','${u.email}')" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">Reset device</button>`;
+    <button class="secondary" onclick="resetDevice('${u.id}','${u.email}')" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">Reset device</button>${freeBtn(true)}`;
+}
+
+// The exception for a student whose phone keeps losing its id. The account is no
+// longer tied to one browser, but only the latest sign-in stays open.
+function setDeviceFree(uid, email, on) {
+  const question = on
+    ? 'Let ' + email + ' sign in on any device? Only one device stays signed in at a time, but a shared password would work.'
+    : 'Lock ' + email + ' to one device again? The next browser to sign in claims the account.';
+  if (!confirm(question)) return;
+  const gone = firebase.firestore.FieldValue.delete();
+  db.collection('users').doc(uid).update({
+    deviceFree: on ? true : gone,
+    deviceId: gone, deviceLabel: gone, deviceClaimedAt: gone, currentSessionId: gone
+  }).then(loadUsers).catch(err => alert('Could not change: ' + err.message));
 }
 
 function resetDevice(uid, email) {
