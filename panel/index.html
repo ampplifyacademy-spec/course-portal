@@ -23,6 +23,8 @@
   function listen() {
     if (!on || R || document.hidden) return;
     var r = R = new S(); r.lang = 'en-US'; r.processLocally = true; r.continuous = true; r.interimResults = false;
+    // Boost 5, measured: below it a lone "hi" is missed, above it other words turn into "hi".
+    if (window.SpeechRecognitionPhrase) try { r.phrases = [new SpeechRecognitionPhrase('hi', 5)]; } catch (e) {}
     r.onresult = function (e) { bad = 0; for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) say({ wake: 'heard', text: e.results[i][0].transcript }); };
     r.onerror = function (e) { if (/not-allowed|not-supported/.test(e.error)) fail(e.error); else if (e.error !== 'no-speech') bad++; };
     r.onend = function () { if (R !== r) return; R = null; setTimeout(listen, Math.min(30000, 300 * Math.pow(2, bad))); };
