@@ -10,12 +10,16 @@
 <style>html,body{margin:0;height:100%;background:#1d1d20}iframe{display:block;border:0;width:100%;height:100vh;height:100dvh}</style>
 </head>
 <body>
-<iframe src="https://ampplify-wa-bot.ampplifyacademy.workers.dev/panel" title="Ampplify CRM" allow="microphone https://ampplify-wa-bot.ampplifyacademy.workers.dev; clipboard-write https://ampplify-wa-bot.ampplifyacademy.workers.dev; autoplay https://ampplify-wa-bot.ampplifyacademy.workers.dev"></iframe>
+<iframe title="Ampplify CRM"></iframe>
 <script>
 // Wake word for the panel's voice assistant. Chrome only allows on-device speech recognition in the top page, not in a frame.
 // processLocally: the sound never leaves this computer. The text goes only to our own panel frame, which starts on "hi" alone.
 (function () {
-  var O = 'https://ampplify-wa-bot.ampplifyacademy.workers.dev', F = document.querySelector('iframe');
+  // /panel/?pc shows the test panel that runs on the owner's own computer (wa-bot/panel-local.cmd); everything else shows the real one.
+  var PC = location.search === '?pc', O = PC ? 'http://localhost:8791' : 'https://ampplify-wa-bot.ampplifyacademy.workers.dev', F = document.querySelector('iframe');
+  if (PC) { var B = document.createElement('div'); B.textContent = 'টেস্ট প্যানেল, এই কম্পিউটার থেকে চলছে'; B.style.cssText = 'position:fixed;left:50%;top:0;transform:translateX(-50%);background:#f5b14a;color:#1d1d20;font:600 13px/1.6 system-ui,sans-serif;padding:0 14px;border-radius:0 0 10px 10px;pointer-events:none'; document.body.appendChild(B); document.title = 'Ampplify CRM (test)'; }
+  F.allow = 'microphone ' + O + '; clipboard-write ' + O + '; autoplay ' + O + (PC ? '; local-network-access ' + O + '; loopback-network ' + O : ''); // before src, or the frame starts without them
+  F.src = O + '/panel';
   var S = window.SpeechRecognition || window.webkitSpeechRecognition, L = { langs: ['en-US'], processLocally: true }, on = false, R = null, bad = 0;
   function say(o) { F.contentWindow.postMessage(o, O); }
   function hush() { var r = R; R = null; if (r) { r.onend = r.onerror = r.onresult = null; try { r.abort(); } catch (e) {} } }
