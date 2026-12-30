@@ -127,13 +127,13 @@ const SITE_CONTENT_DEFAULTS = {
       // All amounts in SAR (1 USD = 4 SAR). stateFee = the whole formation package, year 1 (state filing, filing service,
       // registered agent); addressFee = business address plan.
       states: [
-        { state: 'Texas', stateFee: '1804', agentFee: '', addressFee: '196', serviceFee: '', renewalFee: '',
+        { state: 'Texas', stateFee: '1904', agentFee: '', addressFee: '196', serviceFee: '', renewalFee: '',
           extra: 'No yearly state fee. A yearly franchise tax report with a Public Information Report is due every May 15; franchise tax is only due if your revenue is above about $2.65 million a year. The addresses of the managers or members are on the public record.' },
-        { state: 'Wyoming', stateFee: '974', agentFee: '', addressFee: '196', serviceFee: '', renewalFee: '',
+        { state: 'Wyoming', stateFee: '1074', agentFee: '', addressFee: '196', serviceFee: '', renewalFee: '',
           extra: 'A yearly annual report with the state is required, with its yearly state fee. Owner names are not on the public record.' },
-        { state: 'Delaware', stateFee: '1004', agentFee: '', addressFee: '196', serviceFee: '', renewalFee: '',
+        { state: 'Delaware', stateFee: '1104', agentFee: '', addressFee: '196', serviceFee: '', renewalFee: '',
           extra: 'No annual report, but a yearly state tax is due on or before June 1 every year. Owner names are not on the public record. Well known with investors and banks.' },
-        { state: 'New Mexico', stateFee: '764', agentFee: '', addressFee: '196', serviceFee: '', renewalFee: '',
+        { state: 'New Mexico', stateFee: '864', agentFee: '', addressFee: '196', serviceFee: '', renewalFee: '',
           extra: 'No yearly state fee and no annual report. Owner names are not on the public record. This is why the New Mexico price is the lowest: the state filing itself is the cheapest of the four, and there is nothing to file every year.' }
       ],
       note: ''
