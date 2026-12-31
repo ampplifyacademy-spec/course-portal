@@ -60,6 +60,27 @@ service cloud.firestore {
         && request.resource.data.email is string && request.resource.data.email.size() > 0;
     }
 
+    // Meeting requests from book-meeting.html. Anyone may send one; only the admin can read them.
+    match /meetingRequests/{id} {
+      allow read, update, delete: if request.auth != null && isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'whatsapp', 'budget', 'marketplaces', 'category',
+             'helpWith', 'note', 'date', 'startUtc', 'localTime', 'timezone', 'status', 'createdAt'])
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string && request.resource.data.email.size() > 3 && request.resource.data.email.size() <= 150
+        && request.resource.data.whatsapp is string && request.resource.data.whatsapp.size() <= 40
+        && request.resource.data.budget is string && request.resource.data.budget.size() <= 60
+        && request.resource.data.marketplaces is list && request.resource.data.marketplaces.size() <= 10
+        && request.resource.data.category is string && request.resource.data.category.size() <= 150
+        && request.resource.data.helpWith is list && request.resource.data.helpWith.size() <= 10
+        && request.resource.data.note is string && request.resource.data.note.size() <= 1000
+        && request.resource.data.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.startUtc is string && request.resource.data.startUtc.size() <= 30
+        && request.resource.data.localTime is string && request.resource.data.localTime.size() <= 80
+        && request.resource.data.timezone is string && request.resource.data.timezone.size() <= 60;
+    }
+
     match /feedback/{id} {
       allow read: if resource.data.status == 'approved' || (request.auth != null && isAdmin());
       allow create: if request.resource.data.status == 'pending'

@@ -199,7 +199,9 @@ function mergeSiteContent(data) {
         footer: Object.assign({}, SITE_CONTENT_DEFAULTS.footer, data.footer || {}),
         bankDetails: Object.assign({}, SITE_CONTENT_DEFAULTS.bankDetails, data.bankDetails || {}),
         landing: Object.assign({}, SITE_CONTENT_DEFAULTS.landing, data.landing || {}),
-        course: Object.assign({}, SITE_CONTENT_DEFAULTS.course, data.course || {})
+        course: Object.assign({}, SITE_CONTENT_DEFAULTS.course, data.course || {}),
+        // book-meeting.html: one Bangladesh time, plus the weekdays (0 = Sunday) and dates that are closed
+        meeting: Object.assign({ bdTime: '21:00', closedDays: [], blockedDates: [] }, data.meeting || {})
       };
       if (!data.bankDetails || !data.bankDetails.accounts || !data.bankDetails.accounts.length) {
         merged.bankDetails.accounts = SITE_CONTENT_DEFAULTS.bankDetails.accounts;

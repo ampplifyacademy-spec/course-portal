@@ -102,6 +102,7 @@
     <div class="nav-item" data-tab="payments" onclick="switchTab('payments')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg></span><span>Payments</span></div>
     <div class="nav-item" data-tab="feedback" onclick="switchTab('feedback')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>Feedback</span></div>
     <div class="nav-item" data-tab="partnership" onclick="switchTab('partnership')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg></span><span>Partnership</span></div>
+    <div class="nav-item" data-tab="meetings" onclick="switchTab('meetings')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span>Meetings</span></div>
     <div class="nav-item" data-tab="site" onclick="switchTab('site')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><span>Site Content</span></div>
     <div class="nav-item" onclick="window.open('agreement.html', '_blank')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg></span><span>Agreement</span></div>
     <div class="nav-item" onclick="window.open('invoice.html', '_blank')"><span class="nav-ico"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></svg></span><span>Invoice</span></div>
@@ -238,6 +239,26 @@
           <thead><tr><th>Name</th><th>Email</th><th>WhatsApp</th><th>Plan</th><th>Budget</th><th>Marketplace</th><th>Category</th><th>Applied</th><th>Contacted</th><th>Partner since</th><th>Status</th><th>Action</th></tr></thead>
           <tbody id="partnershipRows"></tbody>
         </table>
+      </div>
+    </div>
+
+    <!-- MEETING REQUESTS -->
+    <div class="tab-section" id="tab-meetings">
+      <div class="panel" style="margin-bottom:1rem;">
+        <h2 style="margin-bottom:.25rem;">Meeting requests</h2>
+        <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1.1rem;">Requests from the Book a meeting page. Set the time (Bangladesh time), press Confirm, then send the message by email or WhatsApp.</p>
+        <div id="meetingRows"></div>
+      </div>
+      <div class="panel">
+        <h2 style="margin-bottom:.25rem;">Calendar settings</h2>
+        <label for="meetCfgTime">Usual meeting time (Bangladesh time)</label>
+        <input type="time" id="meetCfgTime" style="width:auto;">
+        <label>Open days</label>
+        <div id="meetCfgDays" style="display:flex; flex-wrap:wrap; gap:.4rem 1.1rem;"></div>
+        <label for="meetCfgBlocked">Dates you are not available (one per line, like 2027-01-15)</label>
+        <textarea id="meetCfgBlocked"></textarea>
+        <button onclick="saveMeetingConfig()" style="width:auto;">Save calendar</button>
+        <p class="msg" id="meetCfgMsg"></p>
       </div>
     </div>
 
@@ -659,8 +680,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="js/firebase-config.js"></script>
-<script src="js/site-content.js?v=29"></script>
+<script src="js/site-content.js?v=30"></script>
 <script src="js/feedback.js"></script>
+<script src="js/admin-meetings.js?v=1"></script>
 <script>
 const SAUDI_OFFSET_MS = 3 * 3600000;
 
@@ -859,6 +881,7 @@ const TAB_META = {
   payments: ['Payments', 'Track revenue and order history.'],
   feedback: ['Feedback', 'Approve public feedback submissions before they appear on the site.'],
   partnership: ['Partnership', 'Leads from the Partnership page, ready for you to follow up on WhatsApp.'],
+  meetings: ['Meetings', 'Requests from the Book a meeting page and the days clients can choose.'],
   site: ['Site Content', 'Edit colors, text, and pricing shown on the public site.']
 };
 
@@ -886,6 +909,8 @@ auth.onAuthStateChanged(user => {
   loadFeedback();
   loadShowSampleReviews();
   loadPartnershipLeads();
+  loadMeetings();
+  loadMeetingConfig();
 });
 
 function loadFeedback() {
