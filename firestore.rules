@@ -10,15 +10,29 @@ service cloud.firestore {
         && request.resource.data.status == 'pending'
         && request.resource.data.keys().hasOnly(['name', 'email', 'whatsapp', 'invoiceUrl', 'status', 'createdAt',
              'serviceDocuments', 'selectedServices', 'serviceTotal', 'serviceCurrency', 'preferredCallDate',
-             'preferredCallTime', 'productType', 'toolName', 'toolPrice', 'toolCurrency', 'toolLink']);
+             'preferredCallTime', 'productType', 'toolName', 'toolPrice', 'toolCurrency', 'toolLink'])
+        // The address must be the one this account signs in with, so nobody can
+        // sign up looking like another student.
+        && request.resource.data.email is string
+        && request.resource.data.email.lower() == request.auth.token.email.lower()
+        && request.resource.data.createdAt == request.time
+        && text('name', 100) && request.resource.data.name.size() > 0
+        && text('whatsapp', 40) && webLink('invoiceUrl') && webLink('toolLink')
+        && text('serviceCurrency', 10) && text('preferredCallDate', 20) && text('preferredCallTime', 20)
+        && text('productType', 20) && text('toolName', 150) && text('toolCurrency', 10)
+        && short('serviceTotal') && short('toolPrice')
+        && request.resource.data.get('selectedServices', []) is list
+        && request.resource.data.get('selectedServices', []).size() <= 40
+        && request.resource.data.get('serviceDocuments', []) is list
+        && request.resource.data.get('serviceDocuments', []).size() <= 40;
       // A student may record their session and progress, and may claim the one
       // device the account runs on - but only while it is unclaimed. Handing it
       // to a different browser is the admin's decision, not theirs.
       allow update: if request.auth != null && (
         isAdmin() ||
-        (request.auth.uid == userId &&
+        (request.auth.uid == userId && ownProgress() &&
          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['currentSessionId', 'completedClasses'])) ||
-        (request.auth.uid == userId &&
+        (request.auth.uid == userId && ownProgress() &&
          !('deviceId' in resource.data) &&
          request.resource.data.diff(resource.data).affectedKeys()
            .hasOnly(['currentSessionId', 'completedClasses', 'deviceId', 'deviceLabel', 'deviceClaimedAt']))
@@ -54,16 +68,19 @@ service cloud.firestore {
 
     match /partnershipLeads/{id} {
       allow read, update, delete: if request.auth != null && isAdmin();
-      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'whatsapp', 'amount', 'marketplace', 'category', 'planType', 'status', 'createdAt'])
+      allow create: if autoId(id) && request.resource.data.keys().hasOnly(['name', 'email', 'whatsapp', 'amount', 'marketplace', 'category', 'planType', 'status', 'createdAt'])
         && request.resource.data.status == 'new'
         && request.resource.data.name is string && request.resource.data.name.size() > 0
-        && request.resource.data.email is string && request.resource.data.email.size() > 0;
+        && request.resource.data.email is string && request.resource.data.email.size() > 0
+        && request.resource.data.createdAt == request.time
+        && text('name', 100) && text('email', 150) && text('whatsapp', 40) && text('amount', 60)
+        && text('marketplace', 60) && text('category', 150) && text('planType', 60);
     }
 
     // Meeting requests from book-meeting.html. Anyone may send one; only the admin can read them.
     match /meetingRequests/{id} {
       allow read, update, delete: if request.auth != null && isAdmin();
-      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'whatsapp', 'budget', 'marketplaces', 'category',
+      allow create: if autoId(id) && request.resource.data.keys().hasOnly(['name', 'email', 'whatsapp', 'budget', 'marketplaces', 'category',
              'helpWith', 'note', 'date', 'startUtc', 'localTime', 'timezone', 'status', 'createdAt'])
         && request.resource.data.status == 'new'
         && request.resource.data.createdAt == request.time
@@ -83,10 +100,37 @@ service cloud.firestore {
 
     match /feedback/{id} {
       allow read: if resource.data.status == 'approved' || (request.auth != null && isAdmin());
-      allow create: if request.resource.data.status == 'pending'
+      allow create: if autoId(id) && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && text('name', 100)
+        && request.resource.data.quote is string && request.resource.data.quote.size() > 0 && text('quote', 2000)
+        && request.resource.data.rating in ['1', '2', '3', '4', '5'] && webLink('imageUrl')
         && request.resource.data.type in ['course', 'service']
         && request.resource.data.keys().hasOnly(['type', 'name', 'rating', 'quote', 'imageUrl', 'status', 'createdAt']);
       allow update, delete: if request.auth != null && isAdmin();
+    }
+
+    // Checks for what the public may write. A missing field passes; a field that
+    // is there must be plain text within the size given.
+    function text(field, max) {
+      return request.resource.data.get(field, '') is string && request.resource.data.get(field, '').size() <= max;
+    }
+    function short(field) {
+      return request.resource.data.get(field, 0) is number || text(field, 30);
+    }
+    function webLink(field) {
+      return text(field, 500) && request.resource.data.get(field, '').matches('(https://[^\\s"\'<>`]+)?');
+    }
+    // The random id Firestore makes. A hand-made id could carry code into the admin panel.
+    function autoId(id) {
+      return id.matches('[A-Za-z0-9]{20}');
+    }
+    // What a student may store about their own session, progress and device.
+    function ownProgress() {
+      return request.resource.data.get('completedClasses', []) is list
+        && request.resource.data.get('completedClasses', []).size() <= 2000
+        && text('currentSessionId', 64) && text('deviceId', 64)
+        && text('deviceLabel', 200) && text('deviceClaimedAt', 40);
     }
 
     function isAdmin() {

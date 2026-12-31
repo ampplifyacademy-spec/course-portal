@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com https://ampplify-class-video.ampplifyacademy.workers.dev https://ntfy.sh; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin Panel · Ampplify Academy</title>
 <!-- The A-and-cap mark: browser tab, bookmarks, phone home screen, and the
@@ -680,8 +681,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="js/firebase-config.js"></script>
-<script src="js/site-content.js?v=30"></script>
-<script src="js/feedback.js"></script>
+<script src="js/site-content.js?v=31"></script>
+<script src="js/feedback.js?v=2"></script>
 <script src="js/admin-meetings.js?v=1"></script>
 <script>
 const SAUDI_OFFSET_MS = 3 * 3600000;
@@ -930,15 +931,15 @@ function renderFeedbackTable(tbodyId, list, isPending) {
   tbody.innerHTML = list.map(f => `
     <tr>
       <td>${f.type === 'service' ? 'Service' : 'Course'}</td>
-      <td>${f.name || ''}</td>
-      <td>${'★'.repeat(Number(f.rating) || 5)}</td>
-      <td style="max-width:280px;">${f.quote || ''}</td>
-      <td>${f.imageUrl ? `<a href="${f.imageUrl}" target="_blank"><button style="width:auto; margin:0; padding:.4rem .8rem; font-size:.8rem;">View</button></a>` : '—'}</td>
+      <td>${escHtml(f.name)}</td>
+      <td>${'★'.repeat(Math.min(5, Math.max(1, Math.round(Number(f.rating)) || 5)))}</td>
+      <td style="max-width:280px;">${escHtml(f.quote)}</td>
+      <td>${f.imageUrl ? `<a href="${safeUrl(f.imageUrl)}" target="_blank" rel="noopener"><button style="width:auto; margin:0; padding:.4rem .8rem; font-size:.8rem;">View</button></a>` : '—'}</td>
       <td>
         ${isPending
-          ? `<button onclick="setFeedbackStatus('${f.id}','approved')">Approve</button>
-             <button class="danger" onclick="setFeedbackStatus('${f.id}','rejected')">Reject</button>`
-          : `<button class="danger" onclick="deleteFeedback('${f.id}')">Remove</button>`}
+          ? `<button onclick="setFeedbackStatus(${jsArg(f.id)},'approved')">Approve</button>
+             <button class="danger" onclick="setFeedbackStatus(${jsArg(f.id)},'rejected')">Reject</button>`
+          : `<button class="danger" onclick="deleteFeedback(${jsArg(f.id)})">Remove</button>`}
       </td>
     </tr>`).join('');
 }
@@ -973,23 +974,23 @@ function loadPartnershipLeads() {
     }
     tbody.innerHTML = all.map(p => `
       <tr>
-        <td>${p.name || ''}</td>
-        <td>${p.email || ''}</td>
-        <td>${p.whatsapp ? `<a href="https://wa.me/${p.whatsapp.replace(/\D/g, '')}" target="_blank">${p.whatsapp}</a>` : '—'}</td>
-        <td>${p.planType || '—'}</td>
-        <td>${p.amount || '—'}</td>
-        <td>${p.marketplace || '—'}</td>
-        <td>${p.category || '—'}</td>
+        <td>${escHtml(p.name)}</td>
+        <td>${escHtml(p.email)}</td>
+        <td>${p.whatsapp ? `<a href="https://wa.me/${String(p.whatsapp).replace(/\D/g, '')}" target="_blank" rel="noopener">${escHtml(p.whatsapp)}</a>` : '—'}</td>
+        <td>${escHtml(p.planType || '—')}</td>
+        <td>${escHtml(p.amount || '—')}</td>
+        <td>${escHtml(p.marketplace || '—')}</td>
+        <td>${escHtml(p.category || '—')}</td>
         <td style="white-space:nowrap;">${leadDate(p.createdAt)}</td>
         <td style="white-space:nowrap;">${leadDate(p.contactedAt)}</td>
         <td style="white-space:nowrap;">${p.status === 'partner'
-          ? `<input type="date" value="${leadDateInputValue(p.partnerSince)}" onchange="setPartnerSince('${p.id}', this.value)" style="width:auto; margin:0; padding:.3rem .4rem;">`
+          ? `<input type="date" value="${leadDateInputValue(p.partnerSince)}" onchange="setPartnerSince(${jsArg(p.id)}, this.value)" style="width:auto; margin:0; padding:.3rem .4rem;">`
           : '—'}</td>
-        <td><span class="status-${p.status === 'new' ? 'pending' : 'approved'}">${p.status === 'partner' ? 'partner' : p.status}</span></td>
+        <td><span class="status-${p.status === 'new' ? 'pending' : 'approved'}">${escHtml(p.status)}</span></td>
         <td>
-          ${p.status === 'new' ? `<button onclick="setPartnershipStatus('${p.id}','contacted')">Mark contacted</button>` : ''}
-          ${p.status !== 'partner' ? `<button onclick="setPartnershipStatus('${p.id}','partner')">Start partnership</button>` : ''}
-          <button class="danger" onclick="deletePartnershipLead('${p.id}')">Remove</button>
+          ${p.status === 'new' ? `<button onclick="setPartnershipStatus(${jsArg(p.id)},'contacted')">Mark contacted</button>` : ''}
+          ${p.status !== 'partner' ? `<button onclick="setPartnershipStatus(${jsArg(p.id)},'partner')">Start partnership</button>` : ''}
+          <button class="danger" onclick="deletePartnershipLead(${jsArg(p.id)})">Remove</button>
         </td>
       </tr>`).join('');
   });
@@ -1049,7 +1050,7 @@ function loadResources() {
     const resources = (doc.exists && doc.data().resources) || [];
     const list = document.getElementById('resourceList');
     list.innerHTML = resources.length
-      ? resources.map((r, i) => `<li><span>${r.title}</span><button class="danger" onclick="deleteResource(${i})">Delete</button></li>`).join('')
+      ? resources.map((r, i) => `<li><span>${escHtml(r.title)}</span><button class="danger" onclick="deleteResource(${i})">Delete</button></li>`).join('')
       : '<li>No resources yet.</li>';
   });
 }
@@ -1097,7 +1098,7 @@ function loadResourceLinks() {
     const resourceLinks = (doc.exists && doc.data().resourceLinks) || [];
     const list = document.getElementById('resourceLinkListUI');
     list.innerHTML = resourceLinks.length
-      ? resourceLinks.map((r, i) => `<li><span>${r.title}</span><button class="danger" onclick="deleteResourceLink(${i})">Delete</button></li>`).join('')
+      ? resourceLinks.map((r, i) => `<li><span>${escHtml(r.title)}</span><button class="danger" onclick="deleteResourceLink(${i})">Delete</button></li>`).join('')
       : '<li>No links yet.</li>';
   });
 }
@@ -1143,7 +1144,7 @@ function loadBatches() {
     const list = document.getElementById('batchList');
     if (list) {
       list.innerHTML = allBatches.length
-        ? allBatches.map(b => `<li><span>${b.name}</span><button class="danger" onclick="deleteBatch('${b.id}')">Delete</button></li>`).join('')
+        ? allBatches.map(b => `<li><span>${escHtml(b.name)}</span><button class="danger" onclick="deleteBatch(${jsArg(b.id)})">Delete</button></li>`).join('')
         : '<li>No batches yet.</li>';
     }
   });
@@ -2276,7 +2277,7 @@ function loadDriveClasses(i) {
         .then(res => { if (!res.ok) throw new Error('The player could not read that folder (' + res.status + ').'); return res.json(); });
     })
     .then(data => renderDriveClasses(i, data.classes || []))
-    .catch(err => { box.innerHTML = '<p style="color:var(--danger); font-size:.82rem;">' + err.message + '</p>'; });
+    .catch(err => { box.innerHTML = '<p style="color:var(--danger); font-size:.82rem;">' + escHtml(err.message) + '</p>'; });
 }
 
 function renderDriveClasses(i, classes) {
@@ -2287,7 +2288,7 @@ function renderDriveClasses(i, classes) {
     const hidden = hiddenClasses.indexOf(id) !== -1;
     return `
       <div style="display:flex; align-items:center; gap:.6rem; padding:.4rem 0; border-bottom:1px solid var(--border);">
-        <span style="flex:1; font-size:.85rem; ${hidden ? 'opacity:.5; text-decoration:line-through;' : ''}">${c.title}</span>
+        <span style="flex:1; font-size:.85rem; ${hidden ? 'opacity:.5; text-decoration:line-through;' : ''}">${escHtml(c.title)}</span>
         <span style="color:var(--text-muted); font-size:.75rem;">${c.sizeMB ? c.sizeMB + ' MB' : ''}</span>
         <button class="secondary" onclick="toggleHiddenClass('${id}', ${i})" style="width:auto; margin:0; padding:.3rem .7rem; font-size:.75rem;">${hidden ? 'Show' : 'Hide'}</button>
       </div>`;
@@ -2466,10 +2467,10 @@ function renderRecentSignups() {
     const when = u.createdAt && u.createdAt.toDate ? timeAgo(u.createdAt.toDate()) : '—';
     return `<div style="display:flex; justify-content:space-between; align-items:center;">
       <div>
-        <div style="font-weight:600; font-size:.9rem;">${u.name || u.email}</div>
+        <div style="font-weight:600; font-size:.9rem;">${escHtml(u.name || u.email)}</div>
         <div style="color:var(--text-muted); font-size:.78rem;">${when}</div>
       </div>
-      <span class="status-${u.status}">${u.status}</span>
+      <span class="status-${escHtml(u.status)}">${escHtml(u.status)}</span>
     </div>`;
   }).join('');
 }
@@ -2533,12 +2534,12 @@ function renderPayments() {
     const date = u.approvedAt && u.approvedAt.toDate ? u.approvedAt.toDate().toLocaleDateString() : '—';
     const refunded = u.paymentStatus === 'refunded';
     return `<tr>
-      <td>${u.name || u.email}</td>
-      <td>${u.invoiceUrl ? `<a href="${u.invoiceUrl}" target="_blank"><button style="width:auto; margin:0; padding:.4rem .8rem; font-size:.8rem;">View</button></a>` : '—'}</td>
+      <td>${escHtml(u.name || u.email)}</td>
+      <td>${u.invoiceUrl ? `<a href="${safeUrl(u.invoiceUrl)}" target="_blank" rel="noopener"><button style="width:auto; margin:0; padding:.4rem .8rem; font-size:.8rem;">View</button></a>` : '—'}</td>
       <td>${date}</td>
-      <td>${u.amountPaid} ${u.currency || ''}</td>
+      <td>${escHtml(u.amountPaid)} ${escHtml(u.currency)}</td>
       <td><span class="status-${refunded ? 'rejected' : 'approved'}">${refunded ? 'Refunded' : 'Paid'}</span></td>
-      <td><button class="${refunded ? '' : 'danger'}" onclick="togglePaymentStatus('${u.id}', ${refunded})">${refunded ? 'Mark Paid' : 'Mark Refunded'}</button></td>
+      <td><button class="${refunded ? '' : 'danger'}" onclick="togglePaymentStatus(${jsArg(u.id)}, ${refunded})">${refunded ? 'Mark Paid' : 'Mark Refunded'}</button></td>
     </tr>`;
   }).join('');
 }
@@ -2566,52 +2567,52 @@ function renderUserRows(list) {
     if (u.status === 'approved' && allCourses.length) {
       accessHtml = '<ul class="course-access-list">' + allCourses.map(c => {
         const isBlocked = blocked.includes(c.id);
-        return `<li><span>${c.name}</span>
-          <button class="${isBlocked ? 'secondary' : 'danger'}" onclick="toggleCourseAccess('${u.id}','${c.id}',${isBlocked})">${isBlocked ? 'Restore' : 'Remove'}</button></li>`;
+        return `<li><span>${escHtml(c.name)}</span>
+          <button class="${isBlocked ? 'secondary' : 'danger'}" onclick="toggleCourseAccess(${jsArg(u.id)},${jsArg(c.id)},${isBlocked})">${isBlocked ? 'Restore' : 'Remove'}</button></li>`;
       }).join('') + '</ul>';
     }
 
     const enrolled = u.createdAt && u.createdAt.toDate ? u.createdAt.toDate().toLocaleDateString() : '—';
     const amount = u.amountPaid ? u.amountPaid + ' ' + (u.currency || '') : '—';
     const batchOptions = '<option value="">—</option>' + allBatches.map(b =>
-      `<option value="${b.id}" ${u.batchId === b.id ? 'selected' : ''}>${b.name}</option>`
+      `<option value="${escHtml(b.id)}" ${u.batchId === b.id ? 'selected' : ''}>${escHtml(b.name)}</option>`
     ).join('');
 
     const callNote = u.preferredCallDate
-      ? `<div style="font-size:.72rem; color:var(--accent); margin-top:.2rem;">Preferred call: ${u.preferredCallDate} ${u.preferredCallTime || ''}</div>`
+      ? `<div style="font-size:.72rem; color:var(--accent); margin-top:.2rem;">Preferred call: ${escHtml(u.preferredCallDate)} ${escHtml(u.preferredCallTime)}</div>`
       : '';
     const servicesNote = (u.selectedServices && u.selectedServices.length)
-      ? `<div style="font-size:.72rem; color:var(--text-muted); margin-top:.2rem;">Services: ${u.selectedServices.join(', ')} (${u.serviceTotal} ${u.serviceCurrency || ''})</div>`
+      ? `<div style="font-size:.72rem; color:var(--text-muted); margin-top:.2rem;">Services: ${escHtml([].concat(u.selectedServices).join(', '))} (${escHtml(u.serviceTotal)} ${escHtml(u.serviceCurrency)})</div>`
       : '';
     const toolNote = (u.productType === 'tool')
-      ? `<div style="font-size:.72rem; color:var(--info); margin-top:.2rem;">Tool subscription: ${u.toolName} (${u.toolPrice} ${u.toolCurrency || ''}/mo)</div>`
+      ? `<div style="font-size:.72rem; color:var(--info); margin-top:.2rem;">Tool subscription: ${escHtml(u.toolName)} (${escHtml(u.toolPrice)} ${escHtml(u.toolCurrency)}/mo)</div>`
       : '';
     const whatsappNote = u.whatsapp
-      ? `<div style="font-size:.72rem; color:var(--text-muted); margin-top:.2rem;">WhatsApp: ${u.whatsapp}</div>`
+      ? `<div style="font-size:.72rem; color:var(--text-muted); margin-top:.2rem;">WhatsApp: ${escHtml(u.whatsapp)}</div>`
       : '';
-    const docsHtml = (u.serviceDocuments && u.serviceDocuments.length)
-      ? u.serviceDocuments.map(d => `<a href="${d.url}" target="_blank"><button style="width:auto; margin:0 .3rem .3rem 0; padding:.35rem .7rem; font-size:.75rem;">${d.folder ? d.folder + ': ' : ''}${d.name}</button></a>`).join('')
+    const docsHtml = (Array.isArray(u.serviceDocuments) && u.serviceDocuments.length)
+      ? u.serviceDocuments.map(d => d || {}).map(d => `<a href="${safeUrl(d.url)}" target="_blank" rel="noopener"><button style="width:auto; margin:0 .3rem .3rem 0; padding:.35rem .7rem; font-size:.75rem;">${escHtml(d.folder ? d.folder + ': ' : '')}${escHtml(d.name)}</button></a>`).join('')
       : '—';
 
     tr.innerHTML = `
-      <td>${u.name || ''}${servicesNote}${callNote}${toolNote}${whatsappNote}</td>
-      <td>${u.email}</td>
-      <td>${u.invoiceUrl ? `<a href="${u.invoiceUrl}" target="_blank"><button style="width:auto; margin:0; padding:.4rem .8rem; font-size:.8rem;">View</button></a>` : '—'}</td>
+      <td>${escHtml(u.name)}${servicesNote}${callNote}${toolNote}${whatsappNote}</td>
+      <td>${escHtml(u.email)}</td>
+      <td>${u.invoiceUrl ? `<a href="${safeUrl(u.invoiceUrl)}" target="_blank" rel="noopener"><button style="width:auto; margin:0; padding:.4rem .8rem; font-size:.8rem;">View</button></a>` : '—'}</td>
       <td>${docsHtml}</td>
-      <td><select onchange="setUserBatch('${u.id}', this.value)" style="margin:0; padding:.4rem .6rem; font-size:.85rem;">${batchOptions}</select></td>
+      <td><select onchange="setUserBatch(${jsArg(u.id)}, this.value)" style="margin:0; padding:.4rem .6rem; font-size:.85rem;">${batchOptions}</select></td>
       <td>${enrolled}</td>
-      <td>${amount}</td>
-      <td><span class="status-${u.status}">${u.status}</span></td>
+      <td>${escHtml(amount)}</td>
+      <td><span class="status-${escHtml(u.status)}">${escHtml(u.status)}</span></td>
       <td>
-        <button onclick="setStatus('${u.id}','approved')">Approve</button>
-        <button class="danger" onclick="setStatus('${u.id}','rejected')">Reject</button>
+        <button onclick="setStatus(${jsArg(u.id)},'approved')">Approve</button>
+        <button class="danger" onclick="setStatus(${jsArg(u.id)},'rejected')">Reject</button>
       </td>
       <td>${accessHtml}</td>
       <td>${driveCellHtml(u)}</td>
       <td>
         ${deviceCellHtml(u)}
-        <button class="secondary" onclick="sendPasswordReset('${u.email}')" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">Reset password</button>
-        <button class="danger" onclick="deleteStudent('${u.id}','${u.email}')" style="width:auto; margin:0; padding:.4rem .7rem; font-size:.78rem; display:block;">Delete record</button>
+        <button class="secondary" onclick="sendPasswordReset(${jsArg(u.email)})" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">Reset password</button>
+        <button class="danger" onclick="deleteStudent(${jsArg(u.id)},${jsArg(u.email)})" style="width:auto; margin:0; padding:.4rem .7rem; font-size:.78rem; display:block;">Delete record</button>
       </td>`;
     rows.appendChild(tr);
   });
@@ -2758,9 +2759,9 @@ function driveCellHtml(u) {
         ? `<div style="font-size:.72rem; color:var(--text-muted); margin-bottom:.3rem;">Removed${when ? ' · ' + when : ''}</div>`
         : '');
   return state +
-    `<button onclick="setDriveAccess('${u.id}','${u.email}','grant')" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">Give access</button>
-     <button class="danger" onclick="setDriveAccess('${u.id}','${u.email}','revoke')" style="width:auto; margin:0; padding:.4rem .7rem; font-size:.78rem; display:block;">Remove access</button>
-     <p class="msg" id="driveMsg-${u.id}" style="margin:.3rem 0 0; font-size:.72rem;"></p>`;
+    `<button onclick="setDriveAccess(${jsArg(u.id)},${jsArg(u.email)},'grant')" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">Give access</button>
+     <button class="danger" onclick="setDriveAccess(${jsArg(u.id)},${jsArg(u.email)},'revoke')" style="width:auto; margin:0; padding:.4rem .7rem; font-size:.78rem; display:block;">Remove access</button>
+     <p class="msg" id="driveMsg-${escHtml(u.id)}" style="margin:.3rem 0 0; font-size:.72rem;"></p>`;
 }
 
 function callDriveScript(url, payload) {
@@ -2843,7 +2844,7 @@ function setStatus(uid, status) {
 // claim cleared, which is what this button does.
 function deviceCellHtml(u) {
   if (u.status !== 'approved') return '';
-  const freeBtn = on => `<button class="secondary" onclick="setDeviceFree('${u.id}','${u.email}',${on})" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">${on ? 'Allow any device' : 'Lock to 1 device'}</button>`;
+  const freeBtn = on => `<button class="secondary" onclick="setDeviceFree(${jsArg(u.id)},${jsArg(u.email)},${on})" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">${on ? 'Allow any device' : 'Lock to 1 device'}</button>`;
   if (u.deviceFree) {
     return '<div style="color:var(--warning); font-size:.75rem; margin-bottom:.2rem;">Any device · one at a time</div>' + freeBtn(false);
   }
@@ -2851,10 +2852,10 @@ function deviceCellHtml(u) {
     return '<div style="color:var(--text-muted); font-size:.75rem; margin-bottom:.3rem;">No device yet</div>' + freeBtn(true);
   }
   const when = u.deviceClaimedAt ? new Date(u.deviceClaimedAt).toLocaleDateString() : '';
-  const label = (u.deviceLabel || '').replace(/"/g, '&quot;');
+  const label = escHtml(u.deviceLabel);
   return `
     <div style="color:var(--success); font-size:.75rem; margin-bottom:.2rem;" title="${label}">Locked to 1 device${when ? ' · ' + when : ''}</div>
-    <button class="secondary" onclick="resetDevice('${u.id}','${u.email}')" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">Reset device</button>${freeBtn(true)}`;
+    <button class="secondary" onclick="resetDevice(${jsArg(u.id)},${jsArg(u.email)})" style="width:auto; margin:0 0 .3rem; padding:.4rem .7rem; font-size:.78rem; display:block;">Reset device</button>${freeBtn(true)}`;
 }
 
 // The exception for a student whose phone keeps losing its id. The account is no

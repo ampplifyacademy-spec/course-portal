@@ -104,9 +104,9 @@
       fetch(video.src, { headers: { Range: 'bytes=0-99' } })
         .then(r => (r.ok ? null : r.json().catch(() => null)))
         .then(data => {
-          foot.innerHTML = data && data.error
-            ? '<b>' + data.error + '</b>'
-            : 'This class could not be streamed. <b>Reload the page</b>, or contact support if it keeps failing.';
+          foot.textContent = data && data.error
+            ? data.error
+            : 'This class could not be streamed. Reload the page, or contact support if it keeps failing.';
         })
         .catch(() => {
           foot.innerHTML = 'This class could not be streamed. <b>Reload the page</b>, or contact support if it keeps failing.';
@@ -127,7 +127,8 @@
     frame.setAttribute('allow', 'autoplay; fullscreen; encrypted-media');
     frame.setAttribute('allowfullscreen', '');
     stage.appendChild(frame);
-    foot.innerHTML = 'Plays with your course email &mdash; <b>' + email + '</b>.';
+    foot.innerHTML = 'Plays with your course email &mdash; <b></b>.';
+    foot.querySelector('b').textContent = email;
     document.getElementById('switch').style.display = kind === 'file' ? 'flex' : 'none';
     document.querySelectorAll('#switch button').forEach(b => {
       b.classList.toggle('on', Number(b.dataset.u) === userIndex);

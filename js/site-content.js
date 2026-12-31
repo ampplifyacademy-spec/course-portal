@@ -1,3 +1,17 @@
+// Values typed by the public (forms, signups, reviews) go through these before they reach a page.
+// escHtml: text or a double-quoted attribute. safeUrl: href/src, web addresses only.
+// jsArg: a string argument inside an inline onclick="..."; HTML escaping alone does not protect that.
+function escHtml(v) {
+  return String(v == null ? '' : v).replace(/[&<>"'`]/g, c => '&#' + c.charCodeAt(0) + ';');
+}
+function safeUrl(v) {
+  const u = String(v == null ? '' : v).trim();
+  return /^https?:\/\//i.test(u) ? escHtml(u) : '#';
+}
+function jsArg(v) {
+  return escHtml(JSON.stringify(String(v == null ? '' : v)));
+}
+
 function toNum(val) {
   return parseFloat(String(val || '').replace(/,/g, '')) || 0;
 }

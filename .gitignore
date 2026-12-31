@@ -6,3 +6,6 @@ worker/.wrangler/
 *.token
 *token.txt
 keys/
+
+# Private working notes. The site is served from this repo, so they stay on this computer.
+RESUME.md

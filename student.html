@@ -168,7 +168,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/device-id.js?v=3"></script>
-<script src="js/site-content.js?v=30"></script>
+<script src="js/site-content.js?v=31"></script>
 <script>
 let batchThumbUrl = null;
 loadSiteContent().then(content => {
@@ -256,9 +256,9 @@ auth.onAuthStateChanged(user => {
     if (data.productType === 'tool') {
       document.getElementById('navTool').style.display = '';
       document.getElementById('toolPanel').innerHTML = `
-        <h2 style="margin-bottom:.5rem;">${data.toolName || 'Your Tool'}</h2>
-        <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1.25rem;">${data.toolPrice ? data.toolPrice + ' ' + (data.toolCurrency || '') + ' / month subscription' : ''}</p>
-        <a href="${courseLink(data.toolLink)}" target="_blank"><button style="width:auto;">Open tool</button></a>`;
+        <h2 style="margin-bottom:.5rem;">${escHtml(data.toolName || 'Your Tool')}</h2>
+        <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1.25rem;">${escHtml(data.toolPrice ? data.toolPrice + ' ' + (data.toolCurrency || '') + ' / month subscription' : '')}</p>
+        <a href="${safeUrl(courseLink(data.toolLink))}" target="_blank" rel="noopener"><button style="width:auto;">Open tool</button></a>`;
     }
 
     loadAllBatches(data.blockedCourses || []);
@@ -303,12 +303,6 @@ function drivePlayerUrl(url) {
     : 'https://drive.google.com/embeddedfolderview?id=' + found.id + '#grid';
 }
 
-// Values for an inline onclick: JSON quotes the string, then the quotes are
-// escaped so they survive inside a double-quoted HTML attribute.
-function jsArg(value) {
-  return JSON.stringify(String(value == null ? '' : value)).replace(/"/g, '&quot;');
-}
-
 function openPlayer(title, url) {
   const found = driveIdOf(url);
   // Our own page carries the video, so the student never lands on a Drive
@@ -350,7 +344,7 @@ function classesFromFolder(folderId, moduleKey) {
     .then(res => {
       if (res.ok) return res.json();
       return res.json().catch(() => null).then(body => {
-        folderReadFailed = (body && body.error) || ('The class server answered ' + res.status + '.');
+        folderReadFailed = (body && escHtml(body.error)) || ('The class server answered ' + res.status + '.');
         return null;
       });
     })
@@ -413,7 +407,7 @@ function loadAllBatches(blockedCourses) {
       renderBatches(folders.filter(Boolean).map(f => ({
         key: f.key,
         name: f.name,
-        classes: f.classes.filter(c => !blockedCourses.includes(c.id) && hidden.indexOf(c.id) === -1)
+        classes: f.classes.filter(c => !blockedCourses.includes(f.key) && !blockedCourses.includes(c.id) && hidden.indexOf(c.id) === -1)
       })));
     });
   });
@@ -493,10 +487,10 @@ function renderBatchPanel() {
         const done = completedClasses.includes(c.id);
         return `
           <div class="class-row" onclick="openPlayer(${jsArg(c.title)}, ${jsArg(c.driveLink)})">
-            <div class="class-icon ${done ? 'done' : 'todo'}" title="${done ? 'Mark as not watched' : 'Mark as completed'}" onclick="event.stopPropagation(); toggleClassComplete('${c.id}')" style="cursor:pointer;">${done ? '✓' : '○'}</div>
+            <div class="class-icon ${done ? 'done' : 'todo'}" title="${done ? 'Mark as not watched' : 'Mark as completed'}" onclick="event.stopPropagation(); toggleClassComplete(${jsArg(c.id)})" style="cursor:pointer;">${done ? '✓' : '○'}</div>
             <div class="info">
-              <div class="title">${c.title}</div>
-              <div class="meta">${c.meta}</div>
+              <div class="title">${escHtml(c.title)}</div>
+              <div class="meta">${escHtml(c.meta)}</div>
             </div>
             <button onclick="event.stopPropagation(); openPlayer(${jsArg(c.title)}, ${jsArg(c.driveLink)})" style="width:auto; margin:0; padding:.4rem .9rem; font-size:.8rem;">Watch</button>
             <span class="status ${done ? 'done' : ''}">${done ? 'Completed' : 'Not watched'}</span>
@@ -558,7 +552,7 @@ function loadResources() {
     const resources = (doc.exists && doc.data().resources) || [];
     const wrap = document.getElementById('resourceWrap');
     wrap.innerHTML = resources.length
-      ? resources.map(r => `<div class="resource-row"><span>${r.title}</span><a href="${courseLink(r.link)}" target="_blank"><button>Open</button></a></div>`).join('')
+      ? resources.map(r => `<div class="resource-row"><span>${escHtml(r.title)}</span><a href="${safeUrl(courseLink(r.link))}" target="_blank" rel="noopener"><button>Open</button></a></div>`).join('')
       : '<p style="color:var(--text-faint); font-size:.9rem;">No resources shared yet.</p>';
   });
 }
@@ -568,7 +562,7 @@ function loadResourceLinks() {
     const resourceLinks = (doc.exists && doc.data().resourceLinks) || [];
     const wrap = document.getElementById('resourceLinkWrap');
     wrap.innerHTML = resourceLinks.length
-      ? resourceLinks.map(r => `<div class="resource-row"><span>${r.title}</span><a href="${courseLink(r.link)}" target="_blank"><button>Open</button></a></div>`).join('')
+      ? resourceLinks.map(r => `<div class="resource-row"><span>${escHtml(r.title)}</span><a href="${safeUrl(courseLink(r.link))}" target="_blank" rel="noopener"><button>Open</button></a></div>`).join('')
       : '<p style="color:var(--text-faint); font-size:.9rem;">No links shared yet.</p>';
   });
 }
