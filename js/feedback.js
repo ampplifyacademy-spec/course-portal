@@ -10,13 +10,18 @@ function fbFileToBase64(file) {
 function fbUploadImage(file, uploadScriptUrl, label, folderId) {
   if (!file || !uploadScriptUrl) return Promise.resolve('');
   return fbFileToBase64(file).then(base64 => {
-    const body = { fileData: base64, mimeType: file.type, fileName: label + ' - ' + file.name };
+    // public: the upload script keeps every file private unless told it is meant for the website.
+    // Receipts and documents from signup.html never send this.
+    const body = { fileData: base64, mimeType: file.type, fileName: label + ' - ' + file.name, public: true };
     if (folderId) body.folderId = folderId;
     return fetch(uploadScriptUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(body)
-    }).then(r => r.json()).then(data => data.fileUrl || '');
+    }).then(r => r.json()).then(data => {
+      if (data.error) throw new Error(data.error);
+      return data.fileUrl || '';
+    });
   });
 }
 
