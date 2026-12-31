@@ -69,3 +69,20 @@ h1, h2, h3, h4 { letter-spacing: -.01em; }
 @media (max-width: 1560px) { .cnav .nav-social { display: none; } }
 .chero-trust { display: block !important; line-height: 1.6; }
 .hero-price-old { font-weight: 400 !important; }
+
+/* Book a meeting button in the header: stays visible on phones, next to Menu */
+.cnav-meet { display: inline-flex; align-items: center; padding: .6rem 1.15rem; border: 1px solid var(--accent); border-radius: var(--radius-sm); color: var(--accent); background: var(--surface); font: 600 .88rem var(--font-body); line-height: 1.2; text-decoration: none; white-space: nowrap; }
+.cnav-meet:hover, .cnav-meet[aria-current] { background: var(--accent); color: #fff; }
+.cnav-meet:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Laptop widths: Home (same as the logo), Curriculum and FAQ make room; the phone menu keeps them */
+@media (min-width: 1301px) and (max-width: 1800px) {
+  .cnav-links a[href="course.html"], .cnav-links a[href$="#curriculum"], .cnav-links a[href$="#faq"] { display: none; }
+}
+@media (max-width: 1800px) { .cnav .nav-social { display: none; } }
+@media (max-width: 480px) {
+  .cnav-meet { padding: .55rem .65rem; font-size: .8rem; }
+  .cnav .menu-toggle { padding: .5rem .6rem; }
+  .cnav .menu-toggle svg.i { margin-right: 0; }
+  .cnav .menu-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 350px) { .cnav-meet { padding: .5rem .45rem; font-size: .74rem; } .cnav-right { gap: .3rem !important; } .cnav .menu-toggle { padding: .45rem .5rem; } .cnav { padding-left: .9rem !important; padding-right: .9rem !important; } }
